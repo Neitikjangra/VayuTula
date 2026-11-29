@@ -86,13 +86,15 @@
       "value": 20000,
       "unit": "µg PM2.5 per stick (burns 1 h)",
       "source": "TODO",
-      "verifiedOn": null
+      "verifiedOn": null,
+      "note": "Published measurements (AER 2010; Liu et al. 2003) suggest incense and coil PM2.5 emissions may be several times higher than our values, so VayuTula likely understates the benefit of avoiding them. To be updated with per-stick and per-coil figures. Sources: https://digital.car.chula.ac.th/aer/vol32/iss1/5 and https://pmc.ncbi.nlm.nih.gov/articles/PMC1241646/"
     },
     "coilPerNight": {
       "value": 50000,
       "unit": "µg PM2.5 per coil-night",
       "source": "TODO",
-      "verifiedOn": null
+      "verifiedOn": null,
+      "note": "Published measurements (AER 2010; Liu et al. 2003) suggest incense and coil PM2.5 emissions may be several times higher than our values, so VayuTula likely understates the benefit of avoiding them. To be updated with per-stick and per-coil figures. Sources: https://digital.car.chula.ac.th/aer/vol32/iss1/5 and https://pmc.ncbi.nlm.nih.gov/articles/PMC1241646/"
     },
     "cigarette": {
       "value": 12000,

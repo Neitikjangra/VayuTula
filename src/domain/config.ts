@@ -9,6 +9,8 @@ export const ConfigValueSchema = z.object({
   unit: z.string().check(z.minLength(1)),
   source: z.string().check(z.minLength(1)),
   verifiedOn: z.nullable(z.iso.date()),
+  /** Why a value is still provisional or likely to change (shown to maintainers, not users). */
+  note: z.optional(z.string().check(z.maxLength(600))),
 });
 export type ConfigValue = z.infer<typeof ConfigValueSchema>;
 

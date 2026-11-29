@@ -441,5 +441,6 @@
   "sample.masterBedroom": "Master bedroom",
   "sample.kidsRoom": "Kids room",
   "sample.grandparentRoom": "Grandparent's room",
-  "sample.livingRoom": "Living room"
+  "sample.livingRoom": "Living room",
+  "action.skip-coil-tonight": "Skip the coil in the bedroom tonight. Use a bed net if you have one."
 }

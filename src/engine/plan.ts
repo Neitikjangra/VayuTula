@@ -69,7 +69,8 @@ export function timeWindowFor(
       const hour = nextOf(schedules.incenseHours.value, now);
       return hour === null ? null : oneHour(hour);
     }
-    case 'replaceCoil': {
+    case 'replaceCoil':
+    case 'skipCoil': {
       const hours = schedules.coilHours.value;
       return { fromHour: hours[0] ?? 21, toHour: ((hours.at(-1) ?? 4) + 1) % 24 };
     }

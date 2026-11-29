@@ -51,6 +51,7 @@ export const ModifiesSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('setFuel'), fuel: z.enum(FUELS) }),
   z.object({ type: z.literal('setIncense'), perDay: z.int().check(z.gte(0)) }),
   z.object({ type: z.literal('replaceCoil') }),
+  z.object({ type: z.literal('skipCoil') }),
   z.object({ type: z.literal('smokeOutside') }),
   z.object({ type: z.literal('sealWindows') }),
   z.object({ type: z.literal('setCommuteMode'), mode: z.enum(COMMUTE_MODES) }),

@@ -140,7 +140,7 @@ We checked the store listings and official pages of IQAir AirVisual, Sameer (CPC
 - **Rate limits are in memory.** Each server instance keeps its own counts; production with several instances needs a shared store such as Redis.
 - **Free-tier data is for non-commercial use.** The Open-Meteo API and the Gemini free tier are used under free, non-commercial terms. Selling VayuTula needs paid plans or a commercial data licence. On the free Gemini tier, replies can be slow or fail at busy times; the plan then shows built-in reasons after at most 8 s.
 - **The indoor model is not yet validated against real indoor monitors.** It is a standard single-zone estimate per room; its outputs are labelled "Estimate".
-- **18 of 214 config values are verified** from a primary source (see [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md)); the rest show "Provisional". The incense and mosquito-coil emission factors look far below published measurements and are flagged there for review.
+- **18 of 215 config values are verified** from a primary source (see [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md)); the rest show "Provisional". Published measurements ([AER 2010](https://digital.car.chula.ac.th/aer/vol32/iss1/5); [Liu et al. 2003](https://pmc.ncbi.nlm.nih.gov/articles/PMC1241646/)) suggest incense and coil PM2.5 emissions may be several times higher than our values, so VayuTula likely understates the benefit of avoiding them. To be updated with per-stick and per-coil figures.
 - **The Hindi text has not yet been reviewed by a native speaker.**
 
 ## 5. Assumptions
@@ -379,6 +379,7 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `actions.switch-to-induction.oneOffRupees` | 3000 | ₹ | TODO | provisional |
 | `actions.lpg-instead-of-biomass.oneOffRupees` | 3500 | ₹ | TODO | provisional |
 | `actions.vaporiser-instead-of-coil.oneOffRupees` | 250 | ₹ | TODO | provisional |
+| `actions.skip-coil-tonight.oneOffRupees` | 0 | ₹ | TODO | provisional |
 <!-- assumptions:end -->
 
 ## 6. Setup, scripts, testing, deployment, security, accessibility

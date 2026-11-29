@@ -157,7 +157,8 @@ function applyHabits(s: Scenario, m: Modifies, cfg: AppConfig): Scenario {
     case 'setIncense':
       return { ...s, incensePerDay: Math.min(s.incensePerDay, m.perDay) };
     case 'replaceCoil':
-      return { ...s, vaporiser: true };
+    case 'skipCoil':
+      return coilChange(s, m.type);
     case 'smokeOutside':
       return { ...s, smokerIndoors: false };
     case 'setCommuteMode':
@@ -179,6 +180,11 @@ function applyHabits(s: Scenario, m: Modifies, cfg: AppConfig): Scenario {
 }
 
 /** The scenario after one action's change (pure). */
+/** A vaporiser replaces coils; skipping the coil means no coil smoke at all. */
+function coilChange(s: Scenario, type: 'replaceCoil' | 'skipCoil'): Scenario {
+  return type === 'replaceCoil' ? { ...s, vaporiser: true } : { ...s, coilNightsPerWeek: 0 };
+}
+
 export function applyModifies(s: Scenario, m: Modifies, cfg: AppConfig): Scenario {
   return applyIndoor(s, m, cfg) ?? applyHabits(s, m, cfg);
 }

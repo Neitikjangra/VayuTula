@@ -441,5 +441,6 @@
   "sample.masterBedroom": "मास्टर बेडरूम",
   "sample.kidsRoom": "बच्चों का कमरा",
   "sample.grandparentRoom": "दादा/दादी का कमरा",
-  "sample.livingRoom": "बैठक"
+  "sample.livingRoom": "बैठक",
+  "action.skip-coil-tonight": "आज रात बेडरूम में कॉइल न जलाएँ। अगर मच्छरदानी है तो उसका इस्तेमाल करें।"
 }

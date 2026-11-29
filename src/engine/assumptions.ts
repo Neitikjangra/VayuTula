@@ -88,6 +88,7 @@ function changeKeys(action: ActionDef, base: Scenario, s: Scenario): string[] {
     case 'setIncense':
       return INCENSE;
     case 'replaceCoil':
+    case 'skipCoil':
       return COIL;
     case 'smokeOutside':
       return SMOKING;
