@@ -11,20 +11,12 @@ import {
   PLAN_MIN_ITEMS,
 } from '@/domain';
 import { containsHealthAdvice } from './health';
-import { unexpectedNumbers } from './numbers';
+import { DEVANAGARI, OTHER_SCRIPT, textErrors } from './textChecks';
 
 /** Every AI output passes a Zod schema and these checks (PRD 6); failures trigger one retry. */
 export type Validation<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
 const MAX_QUESTION_CHARS = 200;
-const DEVANAGARI = /[ऀ-ॿ]/;
-/**
- * A letter from another script (found live: Arabic "س" inside the Hindi "साँس"). Common letters
- * such as the micro sign in "µg" and Greek "μ" are allowed.
- */
-const OTHER_SCRIPT =
-  /[^\P{L}\p{Script=Latin}\p{Script=Devanagari}\p{Script=Common}\p{Script=Greek}]/u;
-
 const IntakeModelOutputSchema = z.object({
   profileDelta: IntakeFactsSchema,
   nextField: z.enum([...INTAKE_FIELDS, 'done']),
@@ -119,13 +111,6 @@ export function validateIntakeOutput(
 }
 
 const MAX_REASON_CHARS = 200;
-/**
- * An hour followed by a colon but no minutes ("19: से 20:", found live). The minutes of a
- * correct time may be followed by punctuation ("21:00–07:00: …"), so a number after a colon
- * never counts.
- */
-const BROKEN_TIME = /(?<![:\d])\d{1,2}:(?!\d{2})/;
-
 const PlanModelOutputSchema = z.object({
   items: z.array(z.object({ actionId: z.string(), whyText: z.string() })),
 });
@@ -149,23 +134,11 @@ function allowedNumbers(c: PlanCandidate): number[] {
 
 /** Health, markup, language and number checks for one reason. */
 function reasonErrors(i: number, text: string, c: PlanCandidate, lang: 'en' | 'hi'): string[] {
-  const t = text.trim();
-  const at = `items[${i}].whyText`;
-  if (!t) return [`${at} is empty`];
-  const errors: string[] = [];
-  if (t.length > MAX_REASON_CHARS)
-    errors.push(`${at} is longer than ${MAX_REASON_CHARS} characters`);
-  if (containsHealthAdvice(t))
-    errors.push(`${at} must not contain medical advice, medicines or doses`);
-  if (/[<>]|https?:|www\./i.test(t)) errors.push(`${at} must not contain HTML or links`);
-  if (BROKEN_TIME.test(t)) errors.push(`${at} must write times as HH:00, e.g. 22:00–07:00`);
-  if (OTHER_SCRIPT.test(t)) errors.push(`${at} must use only Latin or Devanagari letters`);
-  if (DEVANAGARI.test(t) !== (lang === 'hi'))
-    errors.push(`${at} must be written in ${lang === 'hi' ? 'Hindi (Devanagari)' : 'English'}`);
-  const extra = unexpectedNumbers(t, allowedNumbers(c));
-  if (extra.length > 0)
-    errors.push(`${at} uses numbers not computed for this action: ${extra.join(', ')}`);
-  return errors;
+  return textErrors(`items[${i}].whyText`, text, {
+    maxChars: MAX_REASON_CHARS,
+    lang,
+    allowedNumbers: allowedNumbers(c),
+  });
 }
 
 /** Count, known ids, no repeats and free-first order (FR-14). */

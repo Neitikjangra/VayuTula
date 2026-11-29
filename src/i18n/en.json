@@ -374,5 +374,16 @@
   "purifierCheck.none": "{room} ({volume} m³): no purifier. For {target} air changes an hour, look for a CADR of {needed} m³/h or more.",
   "purifierCheck.note": "Worked out from room size and CADR only. VayuTula does not rank or recommend brands.",
   "cfg.factors.purifierCheck.targetAch": "Air changes per hour counted as enough",
-  "cfg.factors.purifierCheck.minimumAch": "Air changes per hour below which a purifier is too small"
+  "cfg.factors.purifierCheck.minimumAch": "Air changes per hour below which a purifier is too small",
+  "whatif.heading": "Ask \"what if\"",
+  "whatif.intro": "Ask about a change, like buying a purifier or switching to induction. The numbers come from the same model as your plan.",
+  "whatif.label": "Your question",
+  "whatif.placeholder": "Should we buy induction?",
+  "whatif.ask": "Ask",
+  "whatif.thinking": "Working it out…",
+  "whatif.chip": "What if: {title}?",
+  "whatif.engineAnswer": "Here is what this change would do for your home:",
+  "whatif.price": "One-off price: ₹{value} (included in the ₹ pan, spread over 12 months).",
+  "whatif.declined": "I can't answer that yet. I can answer questions about changes like these:",
+  "whatif.failed": "The AI helper didn't answer that time. You can still tap one of these:"
 }

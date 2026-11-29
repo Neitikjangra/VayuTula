@@ -19,6 +19,8 @@ import { useTicks } from './useTicks';
 
 /** FR-15 and FR-18 load after the plan, so they add nothing to the first load. */
 const HomeAir = dynamic(() => import('./HomeAir'), { ssr: false });
+/** FR-8 also loads on demand. */
+const WhatIf = dynamic(() => import('./WhatIf'), { ssr: false });
 
 function Message({ lang, message }: { lang: Lang; message: MessageKey }) {
   return (
@@ -143,7 +145,10 @@ export default function PlanSection({ forecast }: { forecast: Forecast | null })
         )}
       </div>
       {result.ok && profile && forecast && (
-        <HomeAir lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
+        <>
+          <HomeAir lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
+          <WhatIf lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
+        </>
       )}
     </section>
   );

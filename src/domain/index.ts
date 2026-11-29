@@ -8,3 +8,4 @@ export * from './plan';
 export * from './profile';
 export * from './query';
 export * from './tula';
+export * from './whatif';
