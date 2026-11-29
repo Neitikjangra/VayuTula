@@ -2,7 +2,7 @@
 
 On 2026-11-24 and 2026-11-29, values were marked verified only when the figure was read on the publisher's own page or document. Everything else keeps `source: "TODO"` and shows as **Provisional** in the app.
 
-## Verified (12 values)
+## Verified (18 values)
 
 | Config key                                    | Old    | New        | Where to check                                                                                                                                                                                                 |
 | --------------------------------------------- | ------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -18,8 +18,16 @@ On 2026-11-24 and 2026-11-29, values were marked verified only when the figure w
 | `purifiers[philips-ac1215].cadr` (AC1215/20) | 270 | 270 | [Philips leaflet AC1215/20, issue date 2022-08-24](https://www.documents.philips.com/assets/20220124/30e6a94b5aa545b685fdae270109d016.pdf): "CADR (Particle, GB/T): 270 m³/h" |
 | `purifiers[philips-ac1215].watts` (AC1215/20) | 50 | 50 | Same leaflet: "Max. power consumption: 50 W" |
 | `factors.purifierCheck.targetAch` | 5 (new) | **4.8** | [AHAM, Portable Air Cleaners and Air Changes per Hour, October 2021](https://ahamverifide.org/wp-content/uploads/2021/11/White-Paper-Portable-Air-Cleaners-and-AIr-Changes-per-Hour-FINAL-00106301.pdf): suggested room size is "based on 4.8 air changes per hour, which is the minimum equivalent air exchange necessary for an air cleaner to keep up with unfiltered air entering the room". The 3 per hour "too small" cut-off (`minimumAch`) has no source and stays provisional |
+| `purifiers[xiaomi-4].cadr` | 400 | 400 | [Xiaomi India, Smart Air Purifier 4 specs](https://www.mi.com/in/product/xiaomi-smart-air-purifier-4/specs/): "CADR Particle 400 m3/h" |
+| `purifiers[xiaomi-4].watts` | 30 | 30 | Same page: "Rated Power 30W" |
+| `purifiers[xiaomi-4-lite].cadr` | 360 | 360 | [Xiaomi India, Smart Air Purifier 4 Lite specs](https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/): "CADR Particle 360 m3/h" |
+| `purifiers[xiaomi-4-lite].watts` | 33 | 33 | Same page: "Rated Power 33W" |
+| `purifiers[xiaomi-4-lite].filterLifeMonths` | 6 | **12** | Same page: "Filter Replacement Period: 12 months* (depends on usage)" |
+| `purifiers[xiaomi-4-lite].priceRupees` | 9000 | **10999** | Same page: listed price ₹10,999 on 2026-11-29 |
 
 ## Worth your attention
+
+- **Incense and mosquito-coil emission factors look too low.** Ours: 20 mg PM2.5 per incense stick and 50 mg per coil-night (about 4 cigarettes, at our 12 mg per cigarette). [Liu et al. 2003, Environ Health Perspect 111:1454](https://pmc.ncbi.nlm.nih.gov/articles/PMC1241646/) (abstract): "burning one mosquito coil would release the same amount of PM(2.5) mass as burning 75-137 cigarettes". A 2010 chamber study ([Applied Environmental Research 32(1)](https://digital.car.chula.ac.th/aer/vol32/iss1/5)) reports incense PM2.5 emission factors of 65.6–252 mg per gram burned. Both stay provisional: neither number matches, and raising them would make incense and coil steps much larger in every plan, so it needs your decision.
 
 - **Electricity tariff year:** FY 2021-22 is the newest tariff schedule I could find; DERC has published only true-up orders since. Delhi bills also add PPAC and other surcharges, so the real cost per unit is somewhat higher than ₹6.5.
 - **AC1215 filters:** the leaflet gives 24 months for the HEPA filter and 12 for the carbon filter. The config models one filter cost and life, so those two values stay provisional.

@@ -123,7 +123,7 @@ Screenshots of each step are added with the final polish (R7).
 
 ### Config values
 
-Twelve values were checked against the publisher's own page or document (2026-11-24 and 2026-11-29): IOCL LPG and petrol, IGL PNG, IPCC LPG CO₂, the CEA grid factor, the DERC domestic electricity tariff, the Philips AC1711/61 and AC1215/20 specs, and AHAM's 4.8 air changes per hour. [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md) lists each one with its link, the old and new value, and what could not be confirmed.
+Eighteen values were checked against the publisher's own page or document (2026-11-24 and 2026-11-29): IOCL LPG and petrol, IGL PNG, IPCC LPG CO₂, the CEA grid factor, the DERC domestic electricity tariff, the Philips AC1711/61 and AC1215/20, Xiaomi 4 and 4 Lite specs, and AHAM's 4.8 air changes per hour. [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md) lists each one with its link, the old and new value, and what could not be confirmed.
 
 Every config value with its unit, source and status. All are **provisional** until a person checks them against a primary source (see `docs/CHECKPOINT_B.md`). The UI shows a "Provisional" badge on any number that depends on one. Regenerate with `node scripts/assumptions.mjs`.
 
@@ -231,16 +231,16 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `purifiers.philips-ac2887.filterRupees` | 3500 | ₹ | TODO | provisional |
 | `purifiers.philips-ac2887.filterLifeMonths` | 12 | months | TODO | provisional |
 | `purifiers.philips-ac2887.priceRupees` | 15000 | ₹ | TODO | provisional |
-| `purifiers.xiaomi-4.cadr` | 400 | m³/h | TODO | provisional |
-| `purifiers.xiaomi-4.watts` | 30 | W | TODO | provisional |
+| `purifiers.xiaomi-4.cadr` | 400 | m³/h | https://www.mi.com/in/product/xiaomi-smart-air-purifier-4/specs/ | verified 2026-11-29 |
+| `purifiers.xiaomi-4.watts` | 30 | W | https://www.mi.com/in/product/xiaomi-smart-air-purifier-4/specs/ | verified 2026-11-29 |
 | `purifiers.xiaomi-4.filterRupees` | 1500 | ₹ | TODO | provisional |
 | `purifiers.xiaomi-4.filterLifeMonths` | 6 | months | TODO | provisional |
 | `purifiers.xiaomi-4.priceRupees` | 13000 | ₹ | TODO | provisional |
-| `purifiers.xiaomi-4-lite.cadr` | 360 | m³/h | TODO | provisional |
-| `purifiers.xiaomi-4-lite.watts` | 33 | W | TODO | provisional |
+| `purifiers.xiaomi-4-lite.cadr` | 360 | m³/h | https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/ | verified 2026-11-29 |
+| `purifiers.xiaomi-4-lite.watts` | 33 | W | https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/ | verified 2026-11-29 |
 | `purifiers.xiaomi-4-lite.filterRupees` | 1300 | ₹ | TODO | provisional |
-| `purifiers.xiaomi-4-lite.filterLifeMonths` | 6 | months | TODO | provisional |
-| `purifiers.xiaomi-4-lite.priceRupees` | 9000 | ₹ | TODO | provisional |
+| `purifiers.xiaomi-4-lite.filterLifeMonths` | 12 | months | https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/ | verified 2026-11-29 |
+| `purifiers.xiaomi-4-lite.priceRupees` | 10999 | ₹ | https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/ | verified 2026-11-29 |
 | `purifiers.xiaomi-4-pro.cadr` | 500 | m³/h | TODO | provisional |
 | `purifiers.xiaomi-4-pro.watts` | 50 | W | TODO | provisional |
 | `purifiers.xiaomi-4-pro.filterRupees` | 2000 | ₹ | TODO | provisional |

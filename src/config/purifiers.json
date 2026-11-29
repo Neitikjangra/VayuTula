@@ -147,14 +147,14 @@
       "cadr": {
         "value": 400,
         "unit": "m³/h",
-        "source": "TODO",
-        "verifiedOn": null
+        "source": "https://www.mi.com/in/product/xiaomi-smart-air-purifier-4/specs/",
+        "verifiedOn": "2026-11-29"
       },
       "watts": {
         "value": 30,
         "unit": "W",
-        "source": "TODO",
-        "verifiedOn": null
+        "source": "https://www.mi.com/in/product/xiaomi-smart-air-purifier-4/specs/",
+        "verifiedOn": "2026-11-29"
       },
       "filterRupees": {
         "value": 1500,
@@ -182,14 +182,14 @@
       "cadr": {
         "value": 360,
         "unit": "m³/h",
-        "source": "TODO",
-        "verifiedOn": null
+        "source": "https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/",
+        "verifiedOn": "2026-11-29"
       },
       "watts": {
         "value": 33,
         "unit": "W",
-        "source": "TODO",
-        "verifiedOn": null
+        "source": "https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/",
+        "verifiedOn": "2026-11-29"
       },
       "filterRupees": {
         "value": 1300,
@@ -198,16 +198,16 @@
         "verifiedOn": null
       },
       "filterLifeMonths": {
-        "value": 6,
+        "value": 12,
         "unit": "months",
-        "source": "TODO",
-        "verifiedOn": null
+        "source": "https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/",
+        "verifiedOn": "2026-11-29"
       },
       "priceRupees": {
-        "value": 9000,
+        "value": 10999,
         "unit": "₹",
-        "source": "TODO",
-        "verifiedOn": null
+        "source": "https://www.mi.com/in/product/xiaomi-smart-air-purifier-4-lite/specs/",
+        "verifiedOn": "2026-11-29"
       }
     },
     {
