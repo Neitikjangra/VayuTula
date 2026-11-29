@@ -1,7 +1,10 @@
+import { directionErrors, type SignedNumber } from './direction';
 import { containsHealthAdvice } from './health';
 import { unexpectedNumbers } from './numbers';
 
 export const DEVANAGARI = /[ऀ-ॿ]/;
+/** English words that must not appear in a Hindi answer (found live: "5204 µg·h/m³ less over 24"). */
+const ENGLISH_IN_HINDI = /\b(less|more|saves?|costs?|over|month|for|and|the|with|per)\b/i;
 /**
  * A letter from another script (found live: Arabic "س" inside the Hindi "साँس"). Common letters
  * such as the micro sign in "µg" and Greek "μ" are allowed.
@@ -20,6 +23,8 @@ export interface TextRules {
   lang: 'en' | 'hi';
   /** Every number in the text must be one of these engine values (as displayed). */
   allowedNumbers: number[];
+  /** The same engine values with their sign, for the direction check. */
+  signed: SignedNumber[];
 }
 
 /**
@@ -40,8 +45,11 @@ export function textErrors(at: string, text: string, rules: TextRules): string[]
     errors.push(
       `${at} must be written in ${rules.lang === 'hi' ? 'Hindi (Devanagari)' : 'English'}`,
     );
+  if (rules.lang === 'hi' && ENGLISH_IN_HINDI.test(t))
+    errors.push(`${at} must be written in Hindi words, not English ones`);
   const extra = unexpectedNumbers(t, rules.allowedNumbers);
   if (extra.length > 0)
     errors.push(`${at} uses numbers not computed for this action: ${extra.join(', ')}`);
+  errors.push(...directionErrors(at, t, rules.signed));
   return errors;
 }

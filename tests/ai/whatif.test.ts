@@ -65,6 +65,15 @@ describe('validateWhatIfOutput() (FR-8)', () => {
     expect(r.ok).toBe(false);
   });
 
+  it('rejects a number written with the wrong direction (found live: 7 g less for 7 g more)', () => {
+    const flipped = {
+      actionId: 'buy-purifier-living',
+      answerText: 'A purifier means 3 g less PM2.5 a month.',
+    };
+    const r = validateWhatIfOutput(flipped, ctx);
+    expect(r.ok ? '' : r.errors.join(' ')).toMatch(/write more, not less/);
+  });
+
   it('rejects an action that was not offered', () => {
     const r = validateWhatIfOutput({ actionId: 'buy-a-car', answerText: 'Yes.' }, ctx);
     expect(r.ok ? '' : r.errors.join(' ')).toMatch(/not one of the given/);

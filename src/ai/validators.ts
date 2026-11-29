@@ -10,6 +10,7 @@ import {
   PLAN_MAX_ITEMS,
   PLAN_MIN_ITEMS,
 } from '@/domain';
+import { signedNumbers } from './direction';
 import { containsHealthAdvice } from './health';
 import { DEVANAGARI, OTHER_SCRIPT, textErrors } from './textChecks';
 
@@ -138,6 +139,7 @@ function reasonErrors(i: number, text: string, c: PlanCandidate, lang: 'en' | 'h
     maxChars: MAX_REASON_CHARS,
     lang,
     allowedNumbers: allowedNumbers(c),
+    signed: signedNumbers(c.numbers),
   });
 }
 

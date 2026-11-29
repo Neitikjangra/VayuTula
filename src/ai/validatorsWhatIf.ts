@@ -1,5 +1,6 @@
 import * as z from 'zod/mini';
 import { BREATHE_IN_HOURS, MAX_WHATIF_ANSWER_CHARS, type WhatIfOption } from '@/domain';
+import { signedNumbers } from './direction';
 import { textErrors } from './textChecks';
 import { stripNulls, type Validation } from './validators';
 
@@ -40,6 +41,7 @@ export function validateWhatIfOutput(
     maxChars: MAX_WHATIF_ANSWER_CHARS,
     lang: ctx.lang,
     allowedNumbers: allowedNumbers(option),
+    signed: signedNumbers(option.numbers, option.oneOffRupees),
   });
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, value: { actionId, answerText: answerText.trim() } };

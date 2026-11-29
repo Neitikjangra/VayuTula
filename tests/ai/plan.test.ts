@@ -160,6 +160,15 @@ describe('validatePlanOutput() (FR-6 guardrails)', () => {
     expect(r.ok ? '' : r.errors.join(' ')).toMatch(/Latin or Devanagari/);
   });
 
+  it('rejects English words inside a Hindi reason (found live: "5204 µg·h/m³ less over 24")', () => {
+    const items = goodItems.slice(0, 3).map((item, i) => ({
+      actionId: item.actionId,
+      whyText: i === 0 ? 'प्यूरीफ़ायर चलाएँ: 1,811 µg·h/m³ less over 24 घंटे।' : 'आज यह कदम उठाएँ।',
+    }));
+    const r = validatePlanOutput({ items }, { ...ctx, lang: 'hi' });
+    expect(r.ok ? '' : r.errors.join(' ')).toMatch(/Hindi words, not English/);
+  });
+
   it('requires Hindi text in Devanagari when lang is hi', () => {
     const r = validatePlanOutput({ items: goodItems }, { ...ctx, lang: 'hi' });
     expect(r.ok).toBe(false);
@@ -189,7 +198,9 @@ describe('runPlan()', () => {
     expect(plan.source).toBe('ai');
     expect(plan.items.map((i) => i.actionId)).toEqual(goodItems.map((i) => i.actionId));
     expect(calls[0]!.system).toBe(PLAN_SYSTEM);
-    expect(calls[0]!.user).toContain('"inhaledTotal":1811');
+    expect(calls[0]!.user).toContain('"breatheInNext24h":"1811 µg·h/m³ less"');
+    // Signs are spelt out, so the model never reads a minus sign (found live: "16 g less" for more).
+    expect(calls[0]!.user).toContain('"rupeesPerMonth":"costs ₹88 more"');
   });
 
   it('sends counts, numbers and titles only: no names or location', async () => {
