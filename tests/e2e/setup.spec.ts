@@ -46,6 +46,16 @@ test('setup with the form, then today’s plan and its why panel (R4)', async ({
     page.getByRole('button', { name: /^Add a daily reminder to my calendar/ }),
   ).toBeVisible();
 
+  // R5: your home's air (FR-15), purifier check (FR-18) and the WhatsApp share (FR-10).
+  const homeAir = page.getByRole('region', { name: "Your home's air tonight" });
+  await expect(homeAir.getByText(/^.+: about \d+ µg\/m³ while people sleep/).first()).toBeVisible();
+  await expect(homeAir.getByText('Is your purifier enough?')).toBeVisible();
+  const share = page.getByRole('region', { name: "Share tomorrow's outlook" });
+  await expect(share.getByRole('textbox')).toHaveValue(/^Air outlook for Noida/);
+  const href = await share.getByRole('link', { name: 'Share on WhatsApp' }).getAttribute('href');
+  expect(href).toMatch(/^https:\/\/wa\.me\/\?text=Air%20outlook%20for%20Noida/);
+  expect(decodeURIComponent(href!.split('text=')[1]!).length).toBeLessThan(1000);
+
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
   );

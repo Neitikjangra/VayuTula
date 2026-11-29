@@ -2,7 +2,7 @@
 
 On 2026-11-24 and 2026-11-29, values were marked verified only when the figure was read on the publisher's own page or document. Everything else keeps `source: "TODO"` and shows as **Provisional** in the app.
 
-## Verified (11 values)
+## Verified (12 values)
 
 | Config key                                    | Old    | New        | Where to check                                                                                                                                                                                                 |
 | --------------------------------------------- | ------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -17,6 +17,7 @@ On 2026-11-24 and 2026-11-29, values were marked verified only when the figure w
 | `tariffs.electricityPerKwh` | 6.5 | 6.5 | [DERC Tariff Schedule FY 2021-22 (BRPL copy)](https://www.bsesdelhi.com/documents/55701/1983587124/Tariff_Schedule_2021_22.pdf), page 348: Domestic energy charges 3.00 / 4.50 / **6.50** / 7.00 / 8.00 Rs./kWh for 0–200 / 201–400 / **401–800** / 801–1200 / >1200 units. PPAC and other surcharges are extra |
 | `purifiers[philips-ac1215].cadr` (AC1215/20) | 270 | 270 | [Philips leaflet AC1215/20, issue date 2022-08-24](https://www.documents.philips.com/assets/20220124/30e6a94b5aa545b685fdae270109d016.pdf): "CADR (Particle, GB/T): 270 m³/h" |
 | `purifiers[philips-ac1215].watts` (AC1215/20) | 50 | 50 | Same leaflet: "Max. power consumption: 50 W" |
+| `factors.purifierCheck.targetAch` | 5 (new) | **4.8** | [AHAM, Portable Air Cleaners and Air Changes per Hour, October 2021](https://ahamverifide.org/wp-content/uploads/2021/11/White-Paper-Portable-Air-Cleaners-and-AIr-Changes-per-Hour-FINAL-00106301.pdf): suggested room size is "based on 4.8 air changes per hour, which is the minimum equivalent air exchange necessary for an air cleaner to keep up with unfiltered air entering the room". The 3 per hour "too small" cut-off (`minimumAch`) has no source and stays provisional |
 
 ## Worth your attention
 

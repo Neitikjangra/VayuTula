@@ -356,5 +356,19 @@
       "source": "TODO",
       "verifiedOn": null
     }
+  },
+  "purifierCheck": {
+    "targetAch": {
+      "value": 4.8,
+      "unit": "air changes per hour counted as enough (AHAM suggested room size basis)",
+      "source": "https://ahamverifide.org/wp-content/uploads/2021/11/White-Paper-Portable-Air-Cleaners-and-AIr-Changes-per-Hour-FINAL-00106301.pdf",
+      "verifiedOn": "2026-11-29"
+    },
+    "minimumAch": {
+      "value": 3,
+      "unit": "air changes per hour below which a purifier is too small for the room",
+      "source": "TODO",
+      "verifiedOn": null
+    }
   }
 }

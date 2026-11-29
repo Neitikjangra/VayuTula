@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import type { Forecast } from '@/domain';
 import { t } from '@/i18n';
@@ -8,6 +9,9 @@ import { LanguageToggle } from './LanguageToggle';
 import { PlanSectionClient } from './plan/PlanSectionClient';
 import { SiteFooter } from './SiteFooter';
 import { useLang } from './useLang';
+
+/** FR-10 loads only once a forecast is shown. */
+const ShareOutlook = dynamic(() => import('./share/ShareOutlook'), { ssr: false });
 
 /** Home page: name, promise, language switch, today's plan, the forecast and "delete my data". */
 export function HomeIntro() {
@@ -25,6 +29,7 @@ export function HomeIntro() {
       <p className="text-lg leading-relaxed text-slate-900">{t(lang, 'home.promise')}</p>
       <PlanSectionClient forecast={forecast} />
       <ForecastPanel onForecast={setForecast} />
+      {forecast && <ShareOutlook lang={lang} forecast={forecast} />}
       <SiteFooter lang={lang} />
     </main>
   );

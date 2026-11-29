@@ -19,11 +19,14 @@ Every clause of the Challenge 6 brief maps to a feature, the code that implement
 | GenAI-powered assistant | Conversational setup (FR-1): Gemini extracts a home profile from English or Hindi text and asks one question at a time | `src/ai/intake.ts`, `src/ai/prompts/intake.ts`, `src/app/api/intake/route.ts` | `tests/ai/intake.test.ts`, `tests/api/intake.test.ts`, `tests/e2e/intake.spec.ts` |
 | GenAI-powered assistant | Daily plan (FR-6): Gemini picks 3–5 of the engine's top 8 and writes one reason each, every number checked | `src/ai/plan.ts`, `src/ai/validators.ts`, `src/app/api/plan/route.ts` | `tests/ai/plan.test.ts`, `tests/api/plan.test.ts` |
 | Families and communities | Household with members, ages and sensitivity; breathe-in per person; double weight for children, elders and sensitive members | `src/domain/profile.ts`, `src/engine/rank.ts` | `tests/engine/rank.test.ts` |
+| Families and communities | Share tomorrow's outlook (FR-10): a WhatsApp-ready message in English or Hindi with tomorrow's average, worst and cleanest hours and 3 things neighbours can do together; under 1,000 characters, no names or home details, and a browser location is never named | `src/engine/outlook.ts`, `src/ui/share/shareMessage.ts`, `src/ui/share/ShareOutlook.tsx` | `tests/engine/outlook.test.ts`, `tests/ui/shareMessage.test.ts`, `tests/ui/HomeAir.test.tsx`, `tests/e2e/setup.spec.ts` |
 | Low-emission daily routines | Commute and cooking actions with emit-out and ₹ pans (FR-4, FR-5, FR-13) | `src/config/actions.json`, `src/engine/emissions.ts`, `src/engine/cost.ts` | `tests/engine/tula.test.ts` |
 | Indoor air quality hacks | Hourly indoor model per room (FR-3); purifier, airing, kitchen door, incense and coil actions; purifier nudge (FR-16) | `src/engine/indoor.ts`, `src/engine/sources.ts`, `src/engine/nudge.ts`, `src/ui/plan/NudgeBanner.tsx` | `tests/engine/indoor.test.ts`, `tests/engine/nudge.test.ts`, `tests/ui/PlanSection.test.tsx` |
+| Indoor air quality hacks | "Is your purifier enough?" (FR-18): air changes per hour from room volume and CADR, against AHAM's 4.8 per hour; the CADR a room without one would need; no brand is ever ranked | `src/engine/homeAir.ts`, `src/ui/plan/HomeAir.tsx` | `tests/engine/homeAir.test.ts`, `tests/ui/HomeAir.test.tsx` |
 | Sustainable alternatives | Induction, LPG instead of biomass, vaporiser instead of coils, metro or bus instead of the car | `src/config/actions.json`, `src/engine/scenario.ts` | `tests/engine/tula.test.ts` (LPG → induction golden case) |
 | Tailored to location | City search or browser location; 4-day hourly PM2.5 forecast with source and time (FR-2) | `src/data/openMeteo.ts`, `src/app/api/forecast/route.ts`, `src/ui/ForecastPanel.tsx` | `tests/data/openMeteo.test.ts`, `tests/api/routes.test.ts`, `tests/e2e/forecast.spec.ts` |
 | Tailored to lifestyle | Rooms, windows, purifier, cooking, smoke sources, commute and budget drive applicability, budget filter and time windows | `src/engine/applicability.ts`, `src/engine/plan.ts` | `tests/engine/rank.test.ts`, `tests/engine/plan.test.ts` |
+| Clearly explain the direct impact of choices | "Your home's air tonight" (FR-15): each bedroom's estimated level while people sleep, with and without its purifier, against the WHO 24-hour guideline; health facts word for word from the health library | `src/engine/homeAir.ts`, `src/ui/plan/HomeAir.tsx`, `src/config/health-library.json` | `tests/engine/homeAir.test.ts` (hand-worked 80 µg/m³ case), `tests/ui/HomeAir.test.tsx` |
 | Clearly explain the direct impact of choices | Tula scale on every action (FR-5, FR-13), free-first ranking (FR-14), why panel with inputs, formula, assumptions and confidence (FR-7) | `src/ui/plan/TulaScale.tsx`, `src/ui/plan/WhyPanel.tsx`, `src/engine/display.ts` | `tests/engine/tula.test.ts`, property test in `tests/engine/rank.test.ts`, `tests/ui/PlanSection.test.tsx`, `tests/e2e/setup.spec.ts` |
 
 ## 3. Approach and logic
@@ -92,8 +95,10 @@ Prompts are versioned constants (`intake-v3`, `plan-v2`) with worked examples. L
 4. **Why this step?** opens the inputs used (outdoor average, home, budget), the formula in plain words, every config value with its source or "Provisional", and the confidence level.
 5. **Tick off steps:** "Mark as done" on a step tips **Today's balance** at the top of the plan. It adds up exactly the numbers shown on the ticked steps (breathe-in per person, PM2.5, CO₂, ₹) as text that screen readers announce. Ticks stay on this device and reset each day; there is no history (FR-11 is out of scope).
 6. **Purifier nudge:** during the planned hours a banner says "Switch on the purifier now in Master bedroom"; "Done, it's on" logs the hours and the banner counts this week's purifier hours. Browser notifications are optional. "Add a daily reminder to my calendar" saves a standard `.ics` file (daily repeat with an alarm) that works with Google, Apple or Outlook calendar.
-7. **Install as an app:** a web app manifest and icons let the browser install VayuTula on the home screen; an install button appears where the browser offers it.
-8. **Delete my data** clears everything VayuTula stored on the device. There are no accounts and no database. The footer repeats, word for word from the health library, that this is not medical advice and to see a doctor for symptoms, and says what leaves the device. Unknown pages and errors show a friendly page in the chosen language.
+7. **Your home's air tonight:** under the plan, each bedroom's estimated level while people sleep (and with its purifier on), compared with the WHO 24-hour guideline, plus "Is your purifier enough?" for every room.
+8. **Share tomorrow's outlook:** under the forecast, a ready message for the society or family WhatsApp group: "Share on WhatsApp" opens WhatsApp with it, or "Copy message".
+9. **Install as an app:** a web app manifest and icons let the browser install VayuTula on the home screen; an install button appears where the browser offers it.
+10. **Delete my data** clears everything VayuTula stored on the device. There are no accounts and no database. The footer repeats, word for word from the health library, that this is not medical advice and to see a doctor for symptoms, and says what leaves the device. Unknown pages and errors show a friendly page in the chosen language.
 
 Screenshots of each step are added with the final polish (R7).
 
@@ -112,7 +117,7 @@ Screenshots of each step are added with the final polish (R7).
 
 ### Config values
 
-Eleven values were checked against the publisher's own page or document (2026-11-24 and 2026-11-29): IOCL LPG and petrol, IGL PNG, IPCC LPG CO₂, the CEA grid factor, the DERC domestic electricity tariff, and the Philips AC1711/61 and AC1215/20 specs. [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md) lists each one with its link, the old and new value, and what could not be confirmed.
+Twelve values were checked against the publisher's own page or document (2026-11-24 and 2026-11-29): IOCL LPG and petrol, IGL PNG, IPCC LPG CO₂, the CEA grid factor, the DERC domestic electricity tariff, the Philips AC1711/61 and AC1215/20 specs, and AHAM's 4.8 air changes per hour. [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md) lists each one with its link, the old and new value, and what could not be confirmed.
 
 Every config value with its unit, source and status. All are **provisional** until a person checks them against a primary source (see `docs/CHECKPOINT_B.md`). The UI shows a "Provisional" badge on any number that depends on one. Regenerate with `node scripts/assumptions.mjs`.
 
@@ -173,6 +178,8 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `factors.intakeDefaults.dayAtHomeFrom` | 7 | local hour people at home all day move to the living room | TODO | provisional |
 | `factors.intakeDefaults.eveningFrom` | 18 | local hour people away in the day are back home | TODO | provisional |
 | `factors.intakeDefaults.mealHours` | 8, 20, 13, 17, 11, 15 | default cooking hours, in order of meals | TODO | provisional |
+| `factors.purifierCheck.targetAch` | 4.8 | air changes per hour counted as enough (AHAM suggested room size basis) | https://ahamverifide.org/wp-content/uploads/2021/11/White-Paper-Portable-Air-Cleaners-and-AIr-Changes-per-Hour-FINAL-00106301.pdf | verified 2026-11-29 |
+| `factors.purifierCheck.minimumAch` | 3 | air changes per hour below which a purifier is too small for the room | TODO | provisional |
 | `tariffs.electricityPerKwh` | 6.5 | ₹/kWh (Delhi domestic, 401–800 unit slab energy charge; PPAC and other surcharges not included) | https://www.bsesdelhi.com/documents/55701/1983587124/Tariff_Schedule_2021_22.pdf | verified 2026-11-29 |
 | `tariffs.lpgPerCylinder` | 942 | ₹ per 14.2 kg cylinder (Delhi) | https://iocl.com/prices-of-petroleum-products | verified 2026-11-24 |
 | `tariffs.lpgCylinderKg` | 14.2 | kg/cylinder | https://iocl.com/prices-of-petroleum-products | verified 2026-11-24 |
@@ -368,8 +375,8 @@ npm run dev
 | Engine | Steady state, purifier and airing effects, out-of-range inputs, hand-calculated Tula values, ₹ equal to config, 1,000-home free-first property test, 48 h × 6 rooms under 50 ms, time windows, nudge slots and weekly hours | `tests/engine/` (line coverage above 99%) |
 | AI | Validators, number extraction, health and symptom checks, English, Hindi, nonsense and "ignore previous instructions" inputs, retry then fallback, model fallback, thinking-level retry | `tests/ai/` (100% line coverage on `ai/`) |
 | API routes | Input validation, body limits, rate limits, provider failures, plan cache, no user data in logs | `tests/api/` |
-| UI | Forecast, chat setup, form, today's plan, why panel, ticks and Today's balance (daily reset), calendar reminder, install button, footer statements, 404 and error pages, nudge, delete my data, English and Hindi | `tests/ui/` (jsdom) |
-| End to end | 360 px phone: forecast search, chat setup in Hindi, form setup → plan → why panel → tick a step (survives reload), manifest and icons, friendly 404, axe WCAG 2.1 AA checks on home (with an open why panel), setup (chat and form) and the Hindi home | `tests/e2e/` (Playwright + `@axe-core/playwright`) |
+| UI | Forecast, chat setup, form, today's plan, why panel, ticks and Today's balance (daily reset), home air and purifier check, WhatsApp share and copy, calendar reminder, install button, footer statements, 404 and error pages, nudge, delete my data, English and Hindi | `tests/ui/` (jsdom) |
+| End to end | 360 px phone: forecast search, chat setup in Hindi, form setup → plan → why panel → tick a step (survives reload) → home air, purifier check and WhatsApp link, manifest and icons, friendly 404, axe WCAG 2.1 AA checks on home (with an open why panel), setup (chat and form) and the Hindi home | `tests/e2e/` (Playwright + `@axe-core/playwright`) |
 
 External services are always mocked in tests: no test calls Open-Meteo or Gemini. CI runs lint, format check, typecheck, unit tests with coverage thresholds, build, first-load JS budget, dependency audit, Playwright and the repo-size check on every push.
 

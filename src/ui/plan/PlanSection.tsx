@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { Forecast, PlanResponse, Profile } from '@/domain';
@@ -15,6 +16,9 @@ import { PlanItemCard } from './PlanItemCard';
 import { TulaMeter } from './TulaMeter';
 import { usePlan } from './usePlan';
 import { useTicks } from './useTicks';
+
+/** FR-15 and FR-18 load after the plan, so they add nothing to the first load. */
+const HomeAir = dynamic(() => import('./HomeAir'), { ssr: false });
 
 function Message({ lang, message }: { lang: Lang; message: MessageKey }) {
   return (
@@ -138,6 +142,9 @@ export default function PlanSection({ forecast }: { forecast: Forecast | null })
           <Message lang={lang} message={result.ok ? 'plan.none' : result.message} />
         )}
       </div>
+      {result.ok && profile && forecast && (
+        <HomeAir lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
+      )}
     </section>
   );
 }
