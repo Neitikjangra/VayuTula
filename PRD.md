@@ -19,7 +19,7 @@ Build a deployable VayuTula: Must features first, Should features if time remain
 | Priority | Requirements | Rule |
 | --- | --- | --- |
 | **Must** | FR-1 home setup by conversation · FR-2 location forecast · FR-3 indoor estimator · FR-4 action library · FR-5 Tula score · FR-6 daily plan · FR-7 explain panel · FR-13 rupee pan · FR-14 free-first ranking · FR-16 purifier nudge | Build all before any Should |
-| **Should** | FR-8 what-if · FR-9 replan diff · FR-10 community share · FR-15 "your home's air" explainer · FR-17 society pack · FR-18 "is my purifier enough?" | Only after Must is deployed and tested |
+| **Should** | FR-8 what-if · FR-9 replan diff · FR-10 community share · FR-15 "your home's air" explainer · FR-17 society pack · FR-18 "is my purifier enough?" · FR-19 clean air vs stuffy bedroom · FR-20 smart-plug purifier schedule | Only after Must is deployed and tested |
 | Could | FR-11 weekly chart · FR-12 monitor calibration | **Skipped** |
 | Out of scope | Accounts, payments, native apps, hardware, medical advice, multiple homes | — |
 
@@ -175,6 +175,8 @@ The UI shows "estimate" beside every number and a link to its assumptions. Unver
 | FR-15 Your home's air | After setup: estimated nightly bedroom level vs WHO guideline, with cited facts only | Text drawn only from `health-library.json` + engine values |
 | FR-17 Society pack | Combine exported plan codes from several flats (no server storage) into one society summary and group-order list with per-flat cost | 3 sample flats → one valid message; duplicates merged |
 | FR-18 Purifier check | "Is my purifier enough?" from room volume and CADR (air changes per hour), brand-neutral | Result matches formula; no brand ranking |
+| FR-19 Clean air vs stuffy bedroom | For each occupied bedroom, overnight CO₂ build-up (single-zone mass balance, per-sleeper generation rates) for three options: keep shut, a 15-minute airing at the night's cleanest outdoor hour, window ajar all night; each with peak CO₂, hours above the stuffy level and mean PM2.5. Verdict by fixed rule. "Stuffy" only; no health claims | Sealed room converges to C_out + n·G/(a·V); airing lowers peak; ajar raises PM2.5 when outdoor is worse; verdict rule tested |
+| FR-20 Smart-plug purifier schedule | Brand-neutral ON/OFF times for each purifier (hours its room is occupied), with daily run hours and monthly ₹ from the engine; copy text for any smart-plug app. No device control or accounts | Schedule merges occupancy ranges, wraps midnight; cost matches cost module |
 
 ## 6. AI design
 
