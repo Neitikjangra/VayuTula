@@ -25,6 +25,8 @@ Every clause of the Challenge 6 brief maps to a feature, the code that implement
 | Low-emission daily routines | Commute and cooking actions with emit-out and ₹ pans (FR-4, FR-5, FR-13) | `src/config/actions.json`, `src/engine/emissions.ts`, `src/engine/cost.ts` | `tests/engine/tula.test.ts` |
 | Indoor air quality hacks | Hourly indoor model per room (FR-3); purifier, airing, kitchen door, incense and coil actions; purifier nudge (FR-16) | `src/engine/indoor.ts`, `src/engine/sources.ts`, `src/engine/nudge.ts`, `src/ui/plan/NudgeBanner.tsx` | `tests/engine/indoor.test.ts`, `tests/engine/nudge.test.ts`, `tests/ui/PlanSection.test.tsx` |
 | Indoor air quality hacks | "Is your purifier enough?" (FR-18): air changes per hour from room volume and CADR, against AHAM's 4.8 per hour; the CADR a room without one would need; no brand is ever ranked | `src/engine/homeAir.ts`, `src/ui/plan/HomeAir.tsx` | `tests/engine/homeAir.test.ts`, `tests/ui/HomeAir.test.tsx` |
+| Indoor air quality hacks | Clean air or a stuffy room (FR-19): overnight CO₂ per bedroom (sleepers' CO₂ rates from Persily and de Jonge 2017) for window shut, a 15-minute airing at the cleanest night hour, or window ajar, each against the PM2.5 it lets in; fixed-rule verdict, no health claims | `src/engine/stuffiness.ts`, `src/ui/plan/StuffyRoom.tsx` | `tests/engine/stuffiness.test.ts`, `tests/ui/StuffyPlug.test.tsx` |
+| Indoor air quality hacks | Smart-plug schedule (FR-20): brand-neutral ON/OFF times for any purifier on any smart plug, with daily hours and monthly ₹ from the engine; answers the Dhaka finding that free purifiers sat unused | `src/engine/plugSchedule.ts`, `src/ui/plan/PlugSchedule.tsx` | `tests/engine/plugSchedule.test.ts`, `tests/ui/StuffyPlug.test.tsx` |
 | Sustainable alternatives | Induction, LPG instead of biomass, vaporiser instead of coils, metro or bus instead of the car | `src/config/actions.json`, `src/engine/scenario.ts` | `tests/engine/tula.test.ts` (LPG → induction golden case) |
 | Tailored to location | Replan diff (FR-9): after a forecast change (new hour or new city), "What changed since your last plan" lists only new, dropped and re-timed steps and the outdoor change; rule-based, so every line is exact | `src/engine/replan.ts`, `src/ui/plan/useReplan.ts`, `src/ui/plan/ReplanDiff.tsx` | `tests/engine/replan.test.ts`, `tests/ui/ReplanDiff.test.tsx` |
 | Tailored to location | City search or browser location; 4-day hourly PM2.5 forecast with source and time (FR-2) | `src/data/openMeteo.ts`, `src/app/api/forecast/route.ts`, `src/ui/ForecastPanel.tsx` | `tests/data/openMeteo.test.ts`, `tests/api/routes.test.ts`, `tests/e2e/forecast.spec.ts` |
@@ -57,6 +59,8 @@ Per room, hourly, single well-mixed zone (`engine/indoor.ts`):
 - C(t+1) = C_ss + (C(t) − C_ss)·e^(−λ·1 h)
 
 C indoor PM2.5 (µg/m³), C_out forecast, a air exchange (1/h, by window type; an airing hour uses a high value with P = 1), k deposition (1/h), P penetration, q purifier CADR (m³/h), f share of the hour it runs, V room volume (m³), S indoor emissions (µg/h). The simulation runs 48 h from the current hour and starts from the first hour's steady state. Inputs out of range throw `RangeError`.
+
+**Stuffy room (FR-19).** Bedroom CO₂ uses the same single-zone balance: CO₂_ss = C_out + G·10⁶ / (a·V), CO₂(t+1) = CO₂_ss + (CO₂(t) − CO₂_ss)·e^(−a), with G the CO₂ breathed out by the people asleep there (m³/h, by age group) and C_out 425 ppm. Three nights are compared: window shut; a 15-minute airing at the cleanest hour in the middle of the night, not the first hour or the last two (a and P move a quarter of the way to the airing values for that hour); window ajar (a of 3 per hour, provisional, and P of an open window while people sleep). Verdict: keep shut if CO₂ never passes the stuffy level (1,000 ppm, provisional); else window ajar if its PM2.5 stays within 3× the WHO 24-hour guideline; else the short airing.
 
 Indoor sources (`engine/sources.ts`): cooking goes to the kitchen (a share leaks to the living room when the kitchen door is open; a chimney removes a share), incense and indoor smoking go to the living room at fixed hours, and mosquito coils go to bedrooms at night.
 
@@ -140,7 +144,7 @@ We checked the store listings and official pages of IQAir AirVisual, Sameer (CPC
 - **Rate limits are in memory.** Each server instance keeps its own counts; production with several instances needs a shared store such as Redis.
 - **Free-tier data is for non-commercial use.** The Open-Meteo API and the Gemini free tier are used under free, non-commercial terms. Selling VayuTula needs paid plans or a commercial data licence. On the free Gemini tier, replies can be slow or fail at busy times; the plan then shows built-in reasons after at most 8 s.
 - **The indoor model is not yet validated against real indoor monitors.** It is a standard single-zone estimate per room; its outputs are labelled "Estimate".
-- **18 of 215 config values are verified** from a primary source (see [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md)); the rest show "Provisional". Published measurements ([AER 2010](https://digital.car.chula.ac.th/aer/vol32/iss1/5); [Liu et al. 2003](https://pmc.ncbi.nlm.nih.gov/articles/PMC1241646/)) suggest incense and coil PM2.5 emissions may be several times higher than our values, so VayuTula likely understates the benefit of avoiding them. To be updated with per-stick and per-coil figures.
+- **22 of 222 config values are verified** from a primary source (see [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md)); the rest show "Provisional". Published measurements ([AER 2010](https://digital.car.chula.ac.th/aer/vol32/iss1/5); [Liu et al. 2003](https://pmc.ncbi.nlm.nih.gov/articles/PMC1241646/)) suggest incense and coil PM2.5 emissions may be several times higher than our values, so VayuTula likely understates the benefit of avoiding them. To be updated with per-stick and per-coil figures.
 - **The Hindi text has not yet been reviewed by a native speaker.**
 
 ## 5. Assumptions
@@ -169,6 +173,7 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `factors.airExchange.average` | 0.8 | 1/h | TODO | provisional |
 | `factors.airExchange.sealed` | 0.3 | 1/h | TODO | provisional |
 | `factors.airExchange.airing` | 6 | 1/h | TODO | provisional |
+| `factors.airExchange.ajar` | 3 | 1/h | TODO | provisional |
 | `factors.penetration.leaky` | 0.9 | fraction | TODO | provisional |
 | `factors.penetration.average` | 0.8 | fraction | TODO | provisional |
 | `factors.penetration.sealed` | 0.6 | fraction | TODO | provisional |
@@ -221,6 +226,12 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `factors.intakeDefaults.mealHours` | 8, 20, 13, 17, 11, 15 | default cooking hours, in order of meals | TODO | provisional |
 | `factors.purifierCheck.targetAch` | 4.8 | air changes per hour counted as enough (AHAM suggested room size basis) | https://ahamverifide.org/wp-content/uploads/2021/11/White-Paper-Portable-Air-Cleaners-and-AIr-Changes-per-Hour-FINAL-00106301.pdf | verified 2026-11-29 |
 | `factors.purifierCheck.minimumAch` | 3 | air changes per hour below which a purifier is too small for the room | TODO | provisional |
+| `factors.stuffiness.co2PerSleeperLps.child` | 0.0024 | L/s CO₂ per person | https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/ | verified 2026-11-29 |
+| `factors.stuffiness.co2PerSleeperLps.adult` | 0.0033 | L/s CO₂ per person | https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/ | verified 2026-11-29 |
+| `factors.stuffiness.co2PerSleeperLps.elder` | 0.003 | L/s CO₂ per person | https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/ | verified 2026-11-29 |
+| `factors.stuffiness.outdoorCo2Ppm` | 425 | ppm | https://gml.noaa.gov/ccgg/trends/global.html | verified 2026-11-29 |
+| `factors.stuffiness.stuffyCo2Ppm` | 1000 | ppm | TODO | provisional |
+| `factors.stuffiness.shortAiringMinutes` | 15 | min | TODO | provisional |
 | `tariffs.electricityPerKwh` | 6.5 | ₹/kWh (Delhi domestic, 401–800 unit slab energy charge; PPAC and other surcharges not included) | https://www.bsesdelhi.com/documents/55701/1983587124/Tariff_Schedule_2021_22.pdf | verified 2026-11-29 |
 | `tariffs.lpgPerCylinder` | 942 | ₹ per 14.2 kg cylinder (Delhi) | https://iocl.com/prices-of-petroleum-products | verified 2026-11-24 |
 | `tariffs.lpgCylinderKg` | 14.2 | kg/cylinder | https://iocl.com/prices-of-petroleum-products | verified 2026-11-24 |
@@ -244,6 +255,7 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `ranking.references.co2Kg` | 50 | kg CO₂ a month counted as 1 score point | TODO | provisional |
 | `ranking.references.rupees` | 500 | ₹ a month counted as 1 score point | TODO | provisional |
 | `ranking.replan.thresholdUgM3` | 20 | µg/m³ change in the next-24 h outdoor PM2.5 average that is shown as a forecast change | TODO | provisional |
+| `ranking.stuffiness.ajarMaxTimesGuideline` | 3 | × WHO 24-hour guideline | TODO | provisional |
 | `health.whoAnnualPm25` | 5 | µg/m³ annual mean | TODO | provisional |
 | `health.who24hPm25` | 15 | µg/m³ 24-hour mean | TODO | provisional |
 | `purifiers.philips-ac1215.cadr` | 270 | m³/h | https://www.documents.philips.com/assets/20220124/30e6a94b5aa545b685fdae270109d016.pdf | verified 2026-11-29 |

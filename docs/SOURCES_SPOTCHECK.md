@@ -2,7 +2,7 @@
 
 On 2026-11-24 and 2026-11-29, values were marked verified only when the figure was read on the publisher's own page or document. Everything else keeps `source: "TODO"` and shows as **Provisional** in the app.
 
-## Verified (18 values)
+## Verified (22 values)
 
 | Config key                                    | Old    | New        | Where to check                                                                                                                                                                                                 |
 | --------------------------------------------- | ------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -24,6 +24,10 @@ On 2026-11-24 and 2026-11-29, values were marked verified only when the figure w
 | `purifiers[xiaomi-4-lite].watts` | 33 | 33 | Same page: "Rated Power 33W" |
 | `purifiers[xiaomi-4-lite].filterLifeMonths` | 6 | **12** | Same page: "Filter Replacement Period: 12 months* (depends on usage)" |
 | `purifiers[xiaomi-4-lite].priceRupees` | 9000 | **10999** | Same page: listed price ₹10,999 on 2026-11-29 |
+| `factors.stuffiness.co2PerSleeperLps.child` | new | **0.0024** | [Persily and de Jonge 2017, Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/): 1.0 met, 6 to <11 y, males 0.0025 and females 0.0023 L/s (mean) |
+| `factors.stuffiness.co2PerSleeperLps.adult` | new | **0.0033** | [Persily and de Jonge 2017, Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/): 1.0 met, 30 to <40 y, males 0.0037 and females 0.0029 L/s (mean) |
+| `factors.stuffiness.co2PerSleeperLps.elder` | new | **0.0030** | [Persily and de Jonge 2017, Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/): 1.0 met, 60 to <70 y, males 0.0033 and females 0.0027 L/s (mean) |
+| `factors.stuffiness.outdoorCo2Ppm` | new | **425** | [NOAA GML, global CO₂ trends](https://gml.noaa.gov/ccgg/trends/global.html): August 2026 global monthly mean 424.68 ppm |
 
 ## Worth your attention
 

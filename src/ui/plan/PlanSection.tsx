@@ -26,6 +26,9 @@ import { useTicks } from './useTicks';
 const HomeAir = dynamic(() => import('./HomeAir'), { ssr: false });
 /** FR-8 also loads on demand. */
 const WhatIf = dynamic(() => import('./WhatIf'), { ssr: false });
+/** FR-19 and FR-20 load on demand too. */
+const StuffyRoom = dynamic(() => import('./StuffyRoom'), { ssr: false });
+const PlugSchedule = dynamic(() => import('./PlugSchedule'), { ssr: false });
 
 function Message({ lang, message }: { lang: Lang; message: MessageKey }) {
   return (
@@ -135,12 +138,14 @@ interface ExtrasProps {
   data: PlanData;
 }
 
-/** The 3D home, your home's air (FR-15, FR-18) and what-if (FR-8), reusing the plan's work. */
+/** The 3D home, home air (FR-15, 18), stuffy room (FR-19), plug (FR-20), what-if (FR-8). */
 function Extras({ lang, profile, forecast, nowIso, data }: ExtrasProps) {
   return (
     <>
       <HomeView3D lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
       <HomeAir lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
+      <StuffyRoom lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
+      <PlugSchedule lang={lang} profile={profile} />
       <WhatIf
         lang={lang}
         profile={profile}
@@ -193,7 +198,7 @@ export default function PlanSection({ forecast }: { forecast: Forecast | null })
           </div>
         </div>
         {ready && (
-          <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
             <Extras
               lang={lang}
               profile={profile}
