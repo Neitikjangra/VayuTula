@@ -24,6 +24,19 @@ describe('whatIfOptions() (FR-8)', () => {
     }
   });
 
+  it('reuses simulations it is given instead of running them again', () => {
+    const profile = twoBhk({ budgetTier: 0 });
+    const ranked = rankActions(profile, forecast, START_ISO);
+    const marked = ranked.map((r) => ({
+      action: r.action,
+      tula: { ...r.tula, co2AvoidedKg: 999 },
+    }));
+    const options = whatIfOptions(profile, forecast, START_ISO, appConfig, marked);
+    for (const r of ranked) {
+      expect(options.find((o) => o.action.id === r.action.id)?.tula.co2AvoidedKg).toBe(999);
+    }
+  });
+
   it('leaves out actions that do not apply to this home', () => {
     const home = twoBhk({
       sources: { incensePerDay: 2, coilNightsPerWeek: 0, smokerIndoors: false },

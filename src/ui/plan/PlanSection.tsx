@@ -125,6 +125,30 @@ function TodayPlan({ lang, profile, data }: SectionProps) {
   );
 }
 
+interface ExtrasProps {
+  lang: Lang;
+  profile: Profile;
+  forecast: Forecast;
+  nowIso: string;
+  data: PlanData;
+}
+
+/** Your home's air (FR-15, FR-18) and what-if (FR-8), reusing the plan's simulations. */
+function Extras({ lang, profile, forecast, nowIso, data }: ExtrasProps) {
+  return (
+    <>
+      <HomeAir lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
+      <WhatIf
+        lang={lang}
+        profile={profile}
+        forecast={forecast}
+        nowIso={nowIso}
+        ranked={data.ranked}
+      />
+    </>
+  );
+}
+
 /** Home: purifier nudge (FR-16), today's 3–5 actions (FR-6) with why panels (FR-7), all actions. */
 export default function PlanSection({ forecast }: { forecast: Forecast | null }) {
   const lang = useLang();
@@ -155,10 +179,13 @@ export default function PlanSection({ forecast }: { forecast: Forecast | null })
         )}
       </div>
       {result.ok && profile && forecast && (
-        <>
-          <HomeAir lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
-          <WhatIf lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
-        </>
+        <Extras
+          lang={lang}
+          profile={profile}
+          forecast={forecast}
+          nowIso={nowIso}
+          data={result.data}
+        />
       )}
     </section>
   );

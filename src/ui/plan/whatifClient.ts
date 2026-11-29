@@ -26,8 +26,9 @@ export function choicesFor(
   forecast: Forecast,
   nowIso: string,
   cfg: AppConfig,
+  known: WhatIfChoice[] = [],
 ): WhatIfChoice[] {
-  return whatIfOptions(profile, forecast, nowIso, cfg).slice(0, MAX_OPTIONS);
+  return whatIfOptions(profile, forecast, nowIso, cfg, known).slice(0, MAX_OPTIONS);
 }
 
 /** What the AI may see of a choice: its id, title, price and displayed numbers. */

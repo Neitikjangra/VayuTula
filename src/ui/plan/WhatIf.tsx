@@ -143,13 +143,15 @@ interface Props {
   profile: Profile;
   forecast: Forecast;
   nowIso: string;
+  /** The ranked list's simulations, reused so nothing is simulated twice. */
+  ranked?: WhatIfChoice[];
 }
 
 /** FR-8: ask "what if"; the engine computes, the AI only explains (numbers checked). */
-export default function WhatIf({ lang, profile, forecast, nowIso }: Props) {
+export default function WhatIf({ lang, profile, forecast, nowIso, ranked }: Props) {
   const choices = useMemo(
-    () => choicesFor(profile, forecast, nowIso, appConfig),
-    [profile, forecast, nowIso],
+    () => choicesFor(profile, forecast, nowIso, appConfig, ranked),
+    [profile, forecast, nowIso, ranked],
   );
   const options = useMemo(() => choices.map((c) => toOption(lang, c)), [choices, lang]);
   const { answer, symptom, ask, pick } = useWhatIf(lang, options);
