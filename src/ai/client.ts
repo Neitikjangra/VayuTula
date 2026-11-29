@@ -1,10 +1,13 @@
 import 'server-only';
 import { ApiError, GoogleGenAI, ThinkingLevel } from '@google/genai';
 
-/** Flash-class default; override with GEMINI_MODEL. */
-export const DEFAULT_MODEL = 'gemini-3.8-flash';
+/**
+ * Flash-class default; override with GEMINI_MODEL. Measured live: flash-lite answered setup turns
+ * in about 2 s, while gemini-3.8-flash timed out or was over quota on the free tier.
+ */
+export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 /** Tried when the main model is over quota or overloaded; override with GEMINI_FALLBACK_MODEL. */
-export const DEFAULT_FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+export const DEFAULT_FALLBACK_MODEL = 'gemini-3.8-flash';
 /** Every external call times out after 8 s (PRD Section 7). */
 export const AI_TIMEOUT_MS = 8000;
 /**

@@ -127,6 +127,11 @@ describe('generateJson()', () => {
     await expect(generateJson(request)).rejects.toMatchObject({ kind });
   });
 
+  it('tries the fast flash-lite model first by default (measured live)', () => {
+    vi.stubEnv('GEMINI_MODEL', '');
+    expect(modelsToTry()).toEqual(['gemini-3.5-flash-lite', 'gemini-3.8-flash']);
+  });
+
   it('lists each model once', () => {
     vi.stubEnv('GEMINI_FALLBACK_MODEL', 'main-model');
     expect(modelsToTry()).toEqual(['main-model']);
