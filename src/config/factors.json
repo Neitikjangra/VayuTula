@@ -23,6 +23,12 @@
       "unit": "1/h",
       "source": "TODO",
       "verifiedOn": null
+    },
+    "ajar": {
+      "value": 3,
+      "unit": "1/h",
+      "source": "TODO",
+      "verifiedOn": null
     }
   },
   "penetration": {
@@ -369,6 +375,50 @@
     "minimumAch": {
       "value": 3,
       "unit": "air changes per hour below which a purifier is too small for the room",
+      "source": "TODO",
+      "verifiedOn": null
+    }
+  },
+  "stuffiness": {
+    "co2PerSleeperLps": {
+      "child": {
+        "value": 0.0024,
+        "unit": "L/s CO₂ per person",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/",
+        "verifiedOn": "2026-11-29",
+        "note": "Table 4, 1.0 met, 6 to <11 y, mean of males 0.0025 and females 0.0023"
+      },
+      "adult": {
+        "value": 0.0033,
+        "unit": "L/s CO₂ per person",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/",
+        "verifiedOn": "2026-11-29",
+        "note": "Table 4, 1.0 met, 30 to <40 y, mean of males 0.0037 and females 0.0029"
+      },
+      "elder": {
+        "value": 0.003,
+        "unit": "L/s CO₂ per person",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5666301/",
+        "verifiedOn": "2026-11-29",
+        "note": "Table 4, 1.0 met, 60 to <70 y, mean of males 0.0033 and females 0.0027"
+      }
+    },
+    "outdoorCo2Ppm": {
+      "value": 425,
+      "unit": "ppm",
+      "source": "https://gml.noaa.gov/ccgg/trends/global.html",
+      "verifiedOn": "2026-11-29",
+      "note": "NOAA global monthly mean, August 2026: 424.68 ppm"
+    },
+    "stuffyCo2Ppm": {
+      "value": 1000,
+      "unit": "ppm",
+      "source": "TODO",
+      "verifiedOn": null
+    },
+    "shortAiringMinutes": {
+      "value": 15,
+      "unit": "min",
       "source": "TODO",
       "verifiedOn": null
     }

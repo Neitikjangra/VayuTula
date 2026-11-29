@@ -64,5 +64,13 @@
       "source": "TODO",
       "verifiedOn": null
     }
+  },
+  "stuffiness": {
+    "ajarMaxTimesGuideline": {
+      "value": 3,
+      "unit": "× WHO 24-hour guideline",
+      "source": "TODO",
+      "verifiedOn": null
+    }
   }
 }
