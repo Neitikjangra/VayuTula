@@ -8,6 +8,9 @@ import type { Forecast } from '@/domain';
 import { ForecastPanel } from '@/ui/ForecastPanel';
 import { resetLangForTests } from '@/ui/langStore';
 
+/** The search's own status line (the state picker below it has one too). */
+const searchStatus = () => screen.getAllByRole('status')[0];
+
 let forecast: Forecast;
 
 beforeAll(async () => {
@@ -134,7 +137,7 @@ describe('ForecastPanel (FR-2)', () => {
     await act(async () => {
       fireEvent.submit(screen.getByRole('search'));
     });
-    expect(screen.getByRole('status').textContent).toBe('Type at least 2 letters.');
+    expect(searchStatus()?.textContent).toBe('Type at least 2 letters.');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -145,9 +148,7 @@ describe('ForecastPanel (FR-2)', () => {
     await act(async () => {
       fireEvent.submit(screen.getByRole('search'));
     });
-    expect(screen.getByRole('status').textContent).toBe(
-      'No places found for “Zzzq”. Try another spelling.',
-    );
+    expect(searchStatus()?.textContent).toBe('No places found for “Zzzq”. Try another spelling.');
   });
 
   it('reloads the last chosen place on the next visit', async () => {
@@ -198,7 +199,7 @@ describe('browser location', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Use my location' }));
     });
-    expect(screen.getByRole('status').textContent).toBe(
+    expect(searchStatus()?.textContent).toBe(
       "Location access wasn't allowed. Search for your city instead.",
     );
   });

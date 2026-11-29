@@ -10,3 +10,4 @@ export * from './query';
 export * from './tula';
 export * from './whatif';
 export * from './society';
+export * from './places';

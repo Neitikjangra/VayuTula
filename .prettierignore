@@ -6,3 +6,6 @@ test-results
 package-lock.json
 next-env.d.ts
 *.md
+
+# Generated, minified data (scripts/make-places.mjs)
+public/places/

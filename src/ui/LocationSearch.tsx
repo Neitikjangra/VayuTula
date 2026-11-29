@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useId, useState, type FormEvent } from 'react';
 import type { Place } from '@/domain';
 import { GEOCODE_MAX_CHARS } from '@/domain/limits';
@@ -7,9 +8,14 @@ import { format, t, type Lang } from '@/i18n';
 import type { SelectedPlace } from './forecastStorage';
 import { useLang } from './useLang';
 import { useLocationSearch } from './useLocationSearch';
+import { BUTTON as BASE_BUTTON } from './styles';
 
-const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium disabled:opacity-60 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
+/** The state and city picker loads after the page, so it adds nothing to the first load. */
+const RegionPicker = dynamic(() => import('./RegionPicker').then((m) => m.RegionPicker), {
+  ssr: false,
+});
+
+const BUTTON = `${BASE_BUTTON} disabled:opacity-60`;
 
 function placeDetail(place: Place): string {
   return [place.admin1, place.country].filter(Boolean).join(', ');
@@ -82,7 +88,7 @@ function SearchForm({ lang, busy, onSearch }: FormProps) {
   );
 }
 
-/** City search, "use my location" and the result list (FR-2). */
+/** City search, "use my location", the result list and the state/city picker (FR-2). */
 export function LocationSearch({ onSelect }: { onSelect: (place: SelectedPlace) => void }) {
   const lang = useLang();
   const { busy, places, message, search, locate, clear } = useLocationSearch(lang, onSelect);
@@ -104,6 +110,7 @@ export function LocationSearch({ onSelect }: { onSelect: (place: SelectedPlace) 
         {message ? format(lang, message.key, message.vars ?? {}) : ''}
       </p>
       <PlaceList lang={lang} places={places} onPick={pick} />
+      <RegionPicker lang={lang} onSelect={onSelect} />
     </div>
   );
 }
