@@ -6,6 +6,7 @@ import type { Lang } from '@/i18n';
 import { readPlaceRaw, savePlace, type SelectedPlace } from '../forecastStorage';
 import { placeLabel } from '../format';
 import { loadProfile, saveProfile } from '../profileStorage';
+import { SAMPLE_KEY } from '../samples';
 import { parsePlace } from '../selectedPlace';
 import { defaultDraft, toProfile, withPlace, type Draft } from './draft';
 
@@ -30,7 +31,15 @@ export function useSetupDraft(lang: Lang) {
   const save = useCallback(() => {
     const profile = toProfile({ ...draft, lang });
     setInvalid(profile === null);
-    if (profile && saveProfile(profile)) router.push('/');
+    if (profile && saveProfile(profile)) {
+      // A home saved in setup is the user's own, no longer a sample.
+      try {
+        window.localStorage.removeItem(SAMPLE_KEY);
+      } catch {
+        // Storage blocked: nothing to clear.
+      }
+      router.push('/');
+    }
   }, [draft, lang, router]);
   return { draft, setDraft, onPlace, save, invalid };
 }

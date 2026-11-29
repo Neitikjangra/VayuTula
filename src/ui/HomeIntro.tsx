@@ -11,6 +11,8 @@ import { PlanSectionClient } from './plan/PlanSectionClient';
 import { SiteFooter } from './SiteFooter';
 import { useLang } from './useLang';
 
+/** Sample homes load on demand (they pull in the profile schema). */
+const SampleHomes = dynamic(() => import('./SampleHomes'), { ssr: false });
 /** FR-10 loads only once a forecast is shown. */
 const ShareOutlook = dynamic(() => import('./share/ShareOutlook'), { ssr: false });
 
@@ -31,6 +33,7 @@ export function HomeIntro() {
         <p className="text-3xl leading-tight font-bold text-white">{t(lang, 'app.tagline')}</p>
         <p className="text-base leading-relaxed text-neutral-300">{t(lang, 'home.promise')}</p>
       </header>
+      <SampleHomes lang={lang} />
       <PlanSectionClient forecast={forecast} />
       <ForecastPanel onForecast={setForecast} />
       {forecast && <ShareOutlook lang={lang} forecast={forecast} />}

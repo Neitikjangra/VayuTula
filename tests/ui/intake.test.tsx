@@ -190,6 +190,7 @@ describe('chat setup (FR-1)', () => {
 
   it('finishes, then saves a valid profile', async () => {
     replies = [{ ...turn1, nextField: 'done', question: null }];
+    window.localStorage.setItem('vayutula.sample', 'budget-noida');
     render(<SetupScreen />);
     await say('everything');
     expect(
@@ -202,6 +203,8 @@ describe('chat setup (FR-1)', () => {
     const saved = ProfileSchema.parse(JSON.parse(window.localStorage.getItem('vayutula.profile')!));
     expect(saved.rooms[0]).toMatchObject({ name: 'Our room', purifierId: 'philips-ac1215' });
     expect(push).toHaveBeenCalledWith('/');
+    // The saved home is the user's own now, not a sample.
+    expect(window.localStorage.getItem('vayutula.sample')).toBeNull();
   });
 
   it('works in Hindi', async () => {
