@@ -100,12 +100,17 @@ function planSteps(plan: PlanResponse, data: PlanData) {
 }
 
 function TodayPlan({ lang, profile, data }: SectionProps) {
-  const { plan, writing } = usePlan(profile, data);
+  const { plan, writing, aiUnavailable } = usePlan(profile, data);
   const { done, toggle } = useTicks();
   const totals = todayTotals(planSteps(plan, data), done);
   return (
     <>
       <p className="text-base text-neutral-700">{t(lang, 'plan.todayIntro')}</p>
+      {aiUnavailable && (
+        <p role="status" className="text-sm text-neutral-700">
+          {t(lang, 'plan.aiUnavailable')}
+        </p>
+      )}
       {writing && (
         <p role="status" className="text-sm text-neutral-700">
           {t(lang, 'plan.writing')}

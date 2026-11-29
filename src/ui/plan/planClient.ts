@@ -49,17 +49,23 @@ function remember(req: PlanRequest, plan: PlanResponse): void {
   }
 }
 
-/** POST /api/plan; null on any failure (the caller then uses the template plan). */
+/** The plan never waits longer than this for AI wording; the engine's plan is already shown. */
+export const PLAN_CLIENT_TIMEOUT_MS = 8000;
+
+/** POST /api/plan; null on any failure or after 8 s (the caller then keeps the template plan). */
 export async function fetchPlan(
   req: PlanRequest,
   signal?: AbortSignal,
 ): Promise<PlanResponse | null> {
+  const limit = new AbortController();
+  const timer = setTimeout(() => limit.abort(), PLAN_CLIENT_TIMEOUT_MS);
+  signal?.addEventListener('abort', () => limit.abort());
   try {
     const response = await fetch('/api/plan', {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify(req),
-      signal,
+      signal: limit.signal,
     });
     if (!response.ok) return null;
     const parsed = PlanResponseSchema.safeParse(await response.json());
@@ -68,5 +74,7 @@ export async function fetchPlan(
     return parsed.data;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }

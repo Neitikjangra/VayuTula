@@ -418,5 +418,6 @@
   "society.summaryOne": "1 flat combined.",
   "society.stepLineOne": "{n}. {title} (1 flat)",
   "society.orderLineOne": "- {title}: ₹{price} for 1 flat",
-  "society.messageHeadOne": "Air plan from 1 flat: {people} people ({children} children, {elders} older people). Outdoor PM2.5 next 24 h: about {outdoor} µg/m³."
+  "society.messageHeadOne": "Air plan from 1 flat: {people} people ({children} children, {elders} older people). Outdoor PM2.5 next 24 h: about {outdoor} µg/m³.",
+  "plan.aiUnavailable": "AI wording unavailable, numbers unchanged."
 }

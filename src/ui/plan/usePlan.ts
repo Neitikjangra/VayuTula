@@ -12,7 +12,7 @@ import type { PlanData } from './planData';
 export function usePlan(
   profile: Profile,
   data: PlanData,
-): { plan: PlanResponse; writing: boolean } {
+): { plan: PlanResponse; writing: boolean; aiUnavailable: boolean } {
   const [result, setResult] = useState<{ for: PlanData; plan: PlanResponse } | null>(null);
   useEffect(() => {
     // Cancelled when the page closes or the inputs change: no late request, no stale result.
@@ -27,5 +27,7 @@ export function usePlan(
     return () => abort.abort();
   }, [profile, data]);
   const ready = result !== null && result.for === data;
-  return { plan: ready ? result.plan : templatePlan(data.candidates), writing: !ready };
+  const plan = ready ? result.plan : templatePlan(data.candidates);
+  // Settled without AI wording (timeout, error or server fallback): say so; numbers are the same.
+  return { plan, writing: !ready, aiUnavailable: ready && plan.source === 'template' };
 }
