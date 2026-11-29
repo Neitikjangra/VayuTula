@@ -35,9 +35,12 @@ export function planDiff(
   const now = new Map(after.items.map((i) => [i.actionId, i.window]));
   const added = after.items.map((i) => i.actionId).filter((id) => !was.has(id));
   const removed = before.items.map((i) => i.actionId).filter((id) => !now.has(id));
-  const moved = after.items
-    .filter((i) => was.has(i.actionId) && !sameWindow(was.get(i.actionId)!, i.window))
-    .map((i) => ({ actionId: i.actionId, from: was.get(i.actionId)!, to: i.window }));
+  const moved = after.items.flatMap((i) => {
+    const from = was.get(i.actionId);
+    return from && !sameWindow(from, i.window)
+      ? [{ actionId: i.actionId, from, to: i.window }]
+      : [];
+  });
   const bigChange = Math.abs(after.outdoorMean - before.outdoorMean) >= threshold;
   const outdoor = bigChange ? { from: before.outdoorMean, to: after.outdoorMean } : null;
   if (!outdoor && added.length + removed.length + moved.length === 0) return null;

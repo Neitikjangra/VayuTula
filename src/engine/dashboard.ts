@@ -64,16 +64,13 @@ export function roomLevels(
 ): RoomLevel[] {
   const s = baselineScenario(profile, cfg);
   const span = Math.min(EXPOSURE_HOURS, timeline.cOut.length);
-  return buildRoomInputs(s, timeline, cfg).map((input, i) => {
+  const inputs = buildRoomInputs(s, timeline, cfg);
+  return profile.rooms.flatMap((room, i) => {
+    const input = inputs[i];
+    if (!input) return [];
     const series = simulateRoom(timeline.cOut, input).slice(0, span);
     const pm25 = Math.round(series.reduce((a, b) => a + b, 0) / series.length);
-    const room = profile.rooms[i]!;
-    return {
-      roomId: room.id,
-      roomName: room.name,
-      kind: room.kind,
-      pm25,
-      band: airBand(pm25, guideline),
-    };
+    const band = airBand(pm25, guideline);
+    return [{ roomId: room.id, roomName: room.name, kind: room.kind, pm25, band }];
   });
 }

@@ -31,13 +31,15 @@ function combine(lang: Lang, text: string): Result {
   return { message, flats: flats.length, duplicates, invalid };
 }
 
+function summaryNote(lang: Lang, flats: number): string {
+  if (flats === 0) return t(lang, 'society.none');
+  if (flats === 1) return t(lang, 'society.summaryOne');
+  return format(lang, 'society.summary', { flats: formatNumber(flats, lang) });
+}
+
 function Notes({ lang, r }: { lang: Lang; r: Result }) {
   const notes = [
-    r.flats > 0
-      ? r.flats === 1
-        ? t(lang, 'society.summaryOne')
-        : format(lang, 'society.summary', { flats: formatNumber(r.flats, lang) })
-      : t(lang, 'society.none'),
+    summaryNote(lang, r.flats),
     ...(r.duplicates > 0 ? [format(lang, 'society.merged', { count: r.duplicates })] : []),
     ...(r.invalid > 0 ? [format(lang, 'society.skipped', { count: r.invalid })] : []),
   ];

@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { t, type Lang, type MessageKey } from '@/i18n';
+import { BUTTON as SHARE_BUTTON } from '../styles';
 
-export const SHARE_BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
+export { SHARE_BUTTON };
 
 type Copy = 'idle' | 'copied' | 'failed';
 

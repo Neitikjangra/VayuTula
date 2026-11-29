@@ -23,8 +23,8 @@ export interface PlugSchedule {
 export function plugSchedules(profile: Profile, cfg: AppConfig): PlugSchedule[] {
   const tariff = numberValue(cfg.tariffs.electricityPerKwh);
   return purifierSlots(profile).map((slot) => {
-    const room = profile.rooms.find((r) => r.id === slot.roomId)!;
-    const { watts } = purifierFor(room.purifierId ?? 'unknown', cfg);
+    const purifierId = profile.rooms.find((r) => r.id === slot.roomId)?.purifierId;
+    const { watts } = purifierFor(purifierId ?? 'unknown', cfg);
     const kwhPerMonth = ((slot.hours * watts) / 1000) * DAYS_PER_MONTH;
     return {
       roomId: slot.roomId,

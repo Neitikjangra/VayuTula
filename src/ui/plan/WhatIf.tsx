@@ -11,9 +11,8 @@ import { actionTitle } from './ActionCard';
 import { TulaScale } from './TulaScale';
 import { useWhatIf, type WhatIfAnswer } from './useWhatIf';
 import { choicesFor, toOption } from './whatifClient';
+import { BUTTON } from '../styles';
 
-const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 const MAX_SUGGESTIONS = 4;
 const CONSULT = healthStatements.find((s) => s.id === 'consult-doctor');
 

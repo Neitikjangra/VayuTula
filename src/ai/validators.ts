@@ -12,7 +12,7 @@ import {
 } from '@/domain';
 import { signedNumbers } from './direction';
 import { containsHealthAdvice } from './health';
-import { DEVANAGARI, OTHER_SCRIPT, textErrors } from './textChecks';
+import { DEVANAGARI, MARKUP_OR_LINK, OTHER_SCRIPT, textErrors } from './textChecks';
 
 /** Every AI output passes a Zod schema and these checks (PRD 6); failures trigger one retry. */
 export type Validation<T> = { ok: true; value: T } | { ok: false; errors: string[] };
@@ -57,14 +57,14 @@ function sanityErrors(delta: IntakeFacts, knownRooms: string[]): string[] {
   const names = (delta.rooms ?? []).map((r) => r.name.toLowerCase());
   const rooms = new Set([...names, ...knownRooms.map((n) => n.toLowerCase())]);
   if (new Set(names).size !== names.length) errors.push('room names must be unique');
-  for (const m of delta.members ?? []) {
-    if (m.sleepsIn && !rooms.has(m.sleepsIn.toLowerCase()))
-      errors.push(`sleepsIn "${m.sleepsIn}" is not a room in rooms`);
-  }
-  for (const r of delta.rooms ?? []) {
-    if (r.areaValue !== undefined && r.areaUnit === undefined)
-      errors.push(`room "${r.name}" has areaValue without areaUnit`);
-  }
+  const unknownRoom = (delta.members ?? []).filter(
+    (m) => m.sleepsIn && !rooms.has(m.sleepsIn.toLowerCase()),
+  );
+  const noUnit = (delta.rooms ?? []).filter(
+    (r) => r.areaValue !== undefined && r.areaUnit === undefined,
+  );
+  errors.push(...unknownRoom.map((m) => `sleepsIn "${m.sleepsIn}" is not a room in rooms`));
+  errors.push(...noUnit.map((r) => `room "${r.name}" has areaValue without areaUnit`));
   return errors;
 }
 
@@ -73,7 +73,7 @@ function questionErrors(question: string | undefined): string[] {
   if (!question) return [];
   if (containsHealthAdvice(question))
     return ['question must not contain medical advice, medicines or doses'];
-  if (/[<>]|https?:|www\./i.test(question)) return ['question must not contain HTML or links'];
+  if (MARKUP_OR_LINK.test(question)) return ['question must not contain HTML or links'];
   return [];
 }
 

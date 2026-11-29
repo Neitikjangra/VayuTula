@@ -46,26 +46,32 @@ function directionAround(text: string, start: number, end: number): 'better' | '
   );
 }
 
+/** Each place the number is written (not as part of a longer number). */
+function occurrences(s: string, value: number): RegExpExecArray[] {
+  const pattern = new RegExp(`(?<![\\d.])${String(value).replace('.', '\\.')}(?![\\d])`, 'g');
+  return [...s.matchAll(pattern)];
+}
+
+/** Errors for one number written with the wrong direction word. */
+function wrongDirections(at: string, s: string, n: SignedNumber): string[] {
+  const truth = n.better ? 'better' : 'worse';
+  const fix = n.better ? 'less, not more' : 'more, not less';
+  return occurrences(s, n.value).flatMap((m) => {
+    const said = directionAround(s, m.index, m.index + m[0].length);
+    return said && said !== truth
+      ? [`${at} says ${n.value} is ${said}, but it is ${truth}: write ${fix}`]
+      : [];
+  });
+}
+
 /** Errors for numbers paired with the wrong direction word ("less" for a worse number). */
 export function directionErrors(at: string, text: string, numbers: SignedNumber[]): string[] {
   const s = normalise(text);
-  const errors: string[] = [];
-  for (const n of numbers) {
-    if (n.value === 0) continue;
-    if (numbers.some((m) => m.value === n.value && m.better !== n.better)) continue;
-    for (const m of s.matchAll(
-      new RegExp(`(?<![\\d.])${String(n.value).replace('.', '\\.')}(?![\\d])`, 'g'),
-    )) {
-      const said = directionAround(s, m.index ?? 0, (m.index ?? 0) + m[0].length);
-      if (said && said !== (n.better ? 'better' : 'worse')) {
-        const fix = n.better ? 'less, not more' : 'more, not less';
-        errors.push(
-          `${at} says ${n.value} is ${said}, but it is ${n.better ? 'better' : 'worse'}: write ${fix}`,
-        );
-      }
-    }
-  }
-  return [...new Set(errors)];
+  // A value that is both better and worse (two equal amounts) cannot be checked, nor can 0.
+  const checkable = numbers.filter(
+    (n) => n.value !== 0 && !numbers.some((m) => m.value === n.value && m.better !== n.better),
+  );
+  return [...new Set(checkable.flatMap((n) => wrongDirections(at, s, n)))];
 }
 
 /** The signed numbers of an action, as the direction check needs them (purchase is a cost). */
@@ -97,6 +103,11 @@ const WORDS = {
   },
 };
 
+function rupeeFact(w: (typeof WORDS)['en'], rupees: number): string {
+  if (rupees === 0) return w.same;
+  return rupees > 0 ? w.saves(rupees) : w.costs(Math.abs(rupees));
+}
+
 /** The numbers with their direction spelt out, so the model never has to read a minus sign. */
 export function signedFacts(n: PlanNumbers, lang: 'en' | 'hi' = 'en'): Record<string, string> {
   const w = WORDS[lang];
@@ -106,7 +117,6 @@ export function signedFacts(n: PlanNumbers, lang: 'en' | 'hi' = 'en'): Record<st
     breatheInNext24h: amount(n.inhaledTotal, ' µg·h/m³'),
     pm25EmittedPerMonth: amount(n.pmG, ' g'),
     co2EmittedPerMonth: amount(n.co2Kg, ' kg'),
-    rupeesPerMonth:
-      n.rupees === 0 ? w.same : n.rupees > 0 ? w.saves(n.rupees) : w.costs(Math.abs(n.rupees)),
+    rupeesPerMonth: rupeeFact(w, n.rupees),
   };
 }

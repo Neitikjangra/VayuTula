@@ -6,9 +6,9 @@ import health from '@/config/health-library.json';
 import type { Forecast, Profile } from '@/domain';
 import { roomLevels, type RoomLevel } from '@/engine/dashboard';
 import { buildTimeline } from '@/engine/timeline';
-import { format, t, type Lang, type MessageKey } from '@/i18n';
+import { format, t, type Lang } from '@/i18n';
 import { formatNumber } from '../format';
-import { BAND_COLOUR } from './Ring';
+import { BAND_COLOUR, BAND_KEY } from './Ring';
 
 const WHO_24H = health.values.who24hPm25.value;
 const SIZE = 64;
@@ -119,7 +119,7 @@ function RoomList({ lang, rooms }: { lang: Lang; rooms: RoomLevel[] }) {
           {format(lang, 'home3d.room', {
             room: r.roomName,
             value: formatNumber(r.pm25, lang),
-            band: t(lang, `band.${r.band}` as MessageKey),
+            band: t(lang, BAND_KEY[r.band]),
           })}
         </li>
       ))}

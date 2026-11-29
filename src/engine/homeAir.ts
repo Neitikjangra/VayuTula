@@ -3,7 +3,13 @@ import { numberValue, type Profile } from '@/domain';
 import { roundTo } from './display';
 import { simulateRoom } from './indoor';
 import { buildRoomInputs } from './roomInputs';
-import { baselineScenario, isOccupied, purifierFor, type Scenario } from './scenario';
+import {
+  baselineScenario,
+  isOccupied,
+  purifierFor,
+  type Scenario,
+  type ScenarioRoom,
+} from './scenario';
 import { EXPOSURE_HOURS, type Timeline } from './timeline';
 
 /** FR-15: a bedroom's estimated PM2.5 while people sleep there in the next 24 h. */
@@ -26,8 +32,7 @@ function roomSeries(s: Scenario, timeline: Timeline, cfg: AppConfig): number[][]
 }
 
 /** Indices of the first-24 h hours in which the room is occupied. */
-function occupiedHours(s: Scenario, roomIndex: number, timeline: Timeline): number[] {
-  const room = s.rooms[roomIndex]!;
+function occupiedHours(room: ScenarioRoom, timeline: Timeline): number[] {
   const span = Math.min(EXPOSURE_HOURS, timeline.localHours.length);
   return Array.from({ length: span }, (_, t) => t).filter((t) =>
     isOccupied(room, timeline.localHours[t] ?? 0),
@@ -57,10 +62,10 @@ export function nightlyBedroomLevels(
   const now = roomSeries(base, timeline, cfg);
   const on = roomSeries(purifiersOn(base), timeline, cfg);
   return base.rooms.flatMap((room, i) => {
-    const hours = occupiedHours(base, i, timeline);
+    const hours = occupiedHours(room, timeline);
     if (room.kind !== 'bedroom' || hours.length === 0) return [];
-    const pm25 = Math.round(meanOf(now[i]!, hours));
-    const withPurifier = room.purifier ? Math.round(meanOf(on[i]!, hours)) : null;
+    const pm25 = Math.round(meanOf(now[i] ?? [], hours));
+    const withPurifier = room.purifier ? Math.round(meanOf(on[i] ?? [], hours)) : null;
     const timesGuideline = roundTo(pm25 / guideline, 1);
     const name = profile.rooms[i]?.name ?? room.id;
     return [

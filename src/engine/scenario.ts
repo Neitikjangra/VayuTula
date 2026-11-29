@@ -138,7 +138,8 @@ function applyIndoor(s: Scenario, m: Modifies, cfg: AppConfig): Scenario | null 
   }
 }
 
-function applyHabits(s: Scenario, m: Modifies, cfg: AppConfig): Scenario {
+/** Cooking changes; null for any other kind of action. */
+function applyCooking(s: Scenario, m: Modifies, cfg: AppConfig): Scenario | null {
   switch (m.type) {
     case 'closeKitchenDoor':
       return { ...s, cooking: { ...s.cooking, kitchenDoor: true } };
@@ -154,6 +155,14 @@ function applyHabits(s: Scenario, m: Modifies, cfg: AppConfig): Scenario {
       };
     case 'setFuel':
       return { ...s, cooking: { ...s.cooking, fuel: m.fuel } };
+    default:
+      return null;
+  }
+}
+
+/** Habit changes outside the kitchen (incense, coils, smoking, commute). */
+function applyHabits(s: Scenario, m: Modifies): Scenario {
+  switch (m.type) {
     case 'setIncense':
       return { ...s, incensePerDay: Math.min(s.incensePerDay, m.perDay) };
     case 'replaceCoil':
@@ -179,12 +188,12 @@ function applyHabits(s: Scenario, m: Modifies, cfg: AppConfig): Scenario {
   }
 }
 
-/** The scenario after one action's change (pure). */
 /** A vaporiser replaces coils; skipping the coil means no coil smoke at all. */
 function coilChange(s: Scenario, type: 'replaceCoil' | 'skipCoil'): Scenario {
   return type === 'replaceCoil' ? { ...s, vaporiser: true } : { ...s, coilNightsPerWeek: 0 };
 }
 
+/** The scenario after one action's change (pure). */
 export function applyModifies(s: Scenario, m: Modifies, cfg: AppConfig): Scenario {
-  return applyIndoor(s, m, cfg) ?? applyHabits(s, m, cfg);
+  return applyIndoor(s, m, cfg) ?? applyCooking(s, m, cfg) ?? applyHabits(s, m);
 }

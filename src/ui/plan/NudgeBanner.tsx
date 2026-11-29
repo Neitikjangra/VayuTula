@@ -7,9 +7,7 @@ import { format, t, type Lang } from '@/i18n';
 import { formatNumber, hourLabel } from '../format';
 import { CalendarReminder } from './CalendarReminder';
 import { useNudge } from './useNudge';
-
-const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
+import { BUTTON } from '../styles';
 
 type Permission = NotificationPermission | 'unsupported';
 

@@ -112,14 +112,18 @@ function airingIndex(occupied: number[], cOut: number[], room: ScenarioRoom, hou
     return occ(h - 1) && occ(h + 1) && occ(h + 2);
   });
   const middle = inMiddle.length > 0 ? inMiddle : occupied;
-  return middle.reduce((best, t) => ((cOut[t] ?? 0) < (cOut[best] ?? 0) ? t : best), middle[0]!);
+  return middle.reduce(
+    (best, t) => ((cOut[t] ?? 0) < (cOut[best] ?? 0) ? t : best),
+    middle[0] ?? 0,
+  );
 }
 
 /** Keep shut unless stuffy; a window ajar if tonight's PM2.5 through it stays low; else a short airing. */
 function verdictOf(options: StuffyOption[], stuffy: number, ceiling: number): StuffyOptionId {
-  const [shut, , ajar] = options;
-  if (shut!.peakPpm <= stuffy) return 'shut';
-  return ajar!.pm25 <= ceiling ? 'ajar' : 'shortAiring';
+  const shut = options.find((o) => o.id === 'shut');
+  const ajar = options.find((o) => o.id === 'ajar');
+  if (!shut || shut.peakPpm <= stuffy) return 'shut';
+  return ajar && ajar.pm25 <= ceiling ? 'ajar' : 'shortAiring';
 }
 
 interface Ctx {
@@ -197,7 +201,8 @@ export function stuffyBedrooms(
   const ceiling = numberValue(cfg.ranking.stuffiness.ajarMaxTimesGuideline) * guideline;
   const ctx: Ctx = { profile, cfg, hours, cOut, ceiling };
   return s.rooms.flatMap((room, i) => {
-    const r = bedroomOf(ctx, room, inputs[i]!, profile.rooms[i]!.name);
+    const input = inputs[i];
+    const r = input ? bedroomOf(ctx, room, input, profile.rooms[i]?.name ?? room.id) : null;
     return r ? [r] : [];
   });
 }

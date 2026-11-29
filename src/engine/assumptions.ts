@@ -70,34 +70,41 @@ function modeKeys(mode: CommuteMode): string[] {
   ];
 }
 
+type Modifies = ActionDef['modifies'];
+type KeysOf = (m: Modifies, base: Scenario, s: Scenario) => string[];
+
+const withCooking =
+  (keys: string[]): KeysOf =>
+  (_m, base) => [...keys, ...cookingKeys(base.cooking.fuel)];
+const commuteKeys: KeysOf = (_m, base, s) => [
+  ...modeKeys(base.commute.mode),
+  ...modeKeys(s.commute.mode),
+];
+
+/** The config values each kind of action rests on; unlisted types use electricity. */
+const CHANGE_KEYS: Partial<Record<Modifies['type'], KeysOf>> = {
+  airAtCleanestHour: () => AIRING,
+  airKitchenAfterMeals: withCooking(AIRING),
+  closeKitchenDoor: withCooking(['factors.behaviour.kitchenLeakShare']),
+  addChimney: withCooking(['factors.behaviour.chimneyCapture']),
+  scaleCooking: (m, base) =>
+    withCooking(m.type === 'scaleCooking' ? [`factors.behaviour.${m.factorKey}`] : [])(
+      m,
+      base,
+      base,
+    ),
+  setFuel: (_m, base, s) => [...cookingKeys(base.cooking.fuel), ...cookingKeys(s.cooking.fuel)],
+  setIncense: () => INCENSE,
+  replaceCoil: () => COIL,
+  skipCoil: () => COIL,
+  smokeOutside: () => SMOKING,
+  setCommuteMode: commuteKeys,
+  scaleCommute: commuteKeys,
+};
+
 function changeKeys(action: ActionDef, base: Scenario, s: Scenario): string[] {
-  const m = action.modifies;
-  switch (m.type) {
-    case 'airAtCleanestHour':
-      return AIRING;
-    case 'airKitchenAfterMeals':
-      return [...AIRING, ...cookingKeys(base.cooking.fuel)];
-    case 'closeKitchenDoor':
-      return ['factors.behaviour.kitchenLeakShare', ...cookingKeys(base.cooking.fuel)];
-    case 'addChimney':
-      return ['factors.behaviour.chimneyCapture', ...cookingKeys(base.cooking.fuel)];
-    case 'scaleCooking':
-      return [`factors.behaviour.${m.factorKey}`, ...cookingKeys(base.cooking.fuel)];
-    case 'setFuel':
-      return [...cookingKeys(base.cooking.fuel), ...cookingKeys(s.cooking.fuel)];
-    case 'setIncense':
-      return INCENSE;
-    case 'replaceCoil':
-    case 'skipCoil':
-      return COIL;
-    case 'smokeOutside':
-      return SMOKING;
-    case 'setCommuteMode':
-    case 'scaleCommute':
-      return [...modeKeys(base.commute.mode), ...modeKeys(s.commute.mode)];
-    default:
-      return ELECTRICITY;
-  }
+  const keysOf = CHANGE_KEYS[action.modifies.type];
+  return keysOf ? keysOf(action.modifies, base, s) : ELECTRICITY;
 }
 
 /** Config keys an action's Tula numbers depend on (for the why panel and the provisional badge). */

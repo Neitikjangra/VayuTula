@@ -4,7 +4,12 @@ import { useMemo } from 'react';
 import { appConfig, isKeyProvisional } from '@/config';
 import health from '@/config/health-library.json';
 import { numberValue, type Forecast, type Profile } from '@/domain';
-import { stuffyBedrooms, type StuffyBedroom, type StuffyOption } from '@/engine/stuffiness';
+import {
+  stuffyBedrooms,
+  type StuffyBedroom,
+  type StuffyOption,
+  type StuffyOptionId,
+} from '@/engine/stuffiness';
 import { buildTimeline } from '@/engine/timeline';
 import { format, t, type Lang, type MessageKey } from '@/i18n';
 import { formatNumber, hourLabel } from '../format';
@@ -12,13 +17,24 @@ import { formatNumber, hourLabel } from '../format';
 const WHO_24H = health.values.who24hPm25.value;
 const MINUTES = numberValue(appConfig.factors.stuffiness.shortAiringMinutes);
 const SOURCE = appConfig.factors.stuffiness.co2PerSleeperLps.adult.source;
+const STUFFY_PPM = numberValue(appConfig.factors.stuffiness.stuffyCo2Ppm);
+const VERDICT_KEY: Record<StuffyOptionId, MessageKey> = {
+  shut: 'stuffy.verdict.shut',
+  shortAiring: 'stuffy.verdict.shortAiring',
+  ajar: 'stuffy.verdict.ajar',
+};
+const OPTION_KEY: Record<StuffyOptionId, MessageKey> = {
+  shut: 'stuffy.option.shut',
+  shortAiring: 'stuffy.option.shortAiring',
+  ajar: 'stuffy.option.ajar',
+};
 const PROVISIONAL = isKeyProvisional('factors.stuffiness.stuffyCo2Ppm');
 
 function verdictText(lang: Lang, room: StuffyBedroom): string {
-  const pick = room.options.find((o) => o.id === room.verdict)!;
-  return format(lang, `stuffy.verdict.${room.verdict}` as MessageKey, {
+  const pick = room.options.find((o) => o.id === room.verdict);
+  return format(lang, VERDICT_KEY[room.verdict], {
     room: room.roomName,
-    pm25: formatNumber(pick.pm25, lang),
+    pm25: formatNumber(pick?.pm25 ?? 0, lang),
     minutes: formatNumber(MINUTES, lang),
     hour: hourLabel(room.airingHour),
   });
@@ -30,7 +46,7 @@ function OptionRow({ lang, room, o }: { lang: Lang; room: StuffyBedroom; o: Stuf
   return (
     <li className={`panel-inset flex flex-col gap-1 p-3 ${picked ? 'border-lime' : ''}`}>
       <span className="flex flex-wrap items-center gap-2 font-medium text-fg">
-        {format(lang, `stuffy.option.${o.id}` as MessageKey, {
+        {format(lang, OPTION_KEY[o.id], {
           minutes: n(MINUTES),
           hour: hourLabel(room.airingHour),
         })}
@@ -78,7 +94,7 @@ export default function StuffyRoom({ lang, profile, forecast, nowIso }: Props) {
         </div>
       ))}
       <p className="flex flex-wrap gap-x-2 text-sm text-muted">
-        <span>{format(lang, 'stuffy.note', { ppm: formatNumber(rooms[0]!.stuffyPpm, lang) })}</span>
+        <span>{format(lang, 'stuffy.note', { ppm: formatNumber(STUFFY_PPM, lang) })}</span>
         {PROVISIONAL && <span className="text-orange">{t(lang, 'tula.provisional')}</span>}
       </p>
       <a href={SOURCE} className="text-sm text-lime underline" rel="noopener noreferrer">

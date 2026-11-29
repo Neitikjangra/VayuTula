@@ -4,17 +4,27 @@ import { isOccupied, type Scenario, type ScenarioRoom } from './scenario';
 import { sourceSeries } from './sources';
 import { inHourRange, type Timeline } from './timeline';
 
+/** Index of the cleanest hour in [start, end) whose local hour is within [first, last], or -1. */
+function cleanestIn(timeline: Timeline, start: number, end: number, window: number[]) {
+  const [first = 7, last = 18] = window;
+  const pm = (t: number) => timeline.cOut[t] ?? Infinity;
+  const inWindow = (t: number) => {
+    const hour = timeline.localHours[t] ?? -1;
+    return hour >= first && hour <= last;
+  };
+  let best = -1;
+  for (let t = start; t < end; t++) {
+    if (inWindow(t) && (best < 0 || pm(t) < pm(best))) best = t;
+  }
+  return best;
+}
+
 /** Index of the cleanest daytime hour in each 24-hour block of the timeline. */
 export function cleanestHours(timeline: Timeline, window: number[]): Set<number> {
-  const [first = 7, last = 18] = window;
   const picks = new Set<number>();
-  for (let block = 0; block < timeline.cOut.length; block += 24) {
-    let best = -1;
-    for (let t = block; t < Math.min(block + 24, timeline.cOut.length); t++) {
-      const hour = timeline.localHours[t] ?? -1;
-      if (hour < first || hour > last) continue;
-      if (best < 0 || (timeline.cOut[t] ?? Infinity) < (timeline.cOut[best] ?? Infinity)) best = t;
-    }
+  const n = timeline.cOut.length;
+  for (let block = 0; block < n; block += 24) {
+    const best = cleanestIn(timeline, block, Math.min(block + 24, n), window);
     if (best >= 0) picks.add(best);
   }
   return picks;

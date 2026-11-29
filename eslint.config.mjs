@@ -46,6 +46,13 @@ const config = [
     },
     rules: {
       'boundaries/dependencies': [2, { default: 'disallow', policies: layerPolicies }],
+      // Code-quality limits for app code: no unchecked non-null claims, small simple functions.
+      '@typescript-eslint/no-non-null-assertion': 'error',
+      complexity: ['error', 10],
+      eqeqeq: 'error',
+      'no-nested-ternary': 'error',
+      'max-depth': ['error', 3],
+      'max-params': ['error', 5],
     },
   },
   {

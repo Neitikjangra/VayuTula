@@ -6,9 +6,7 @@ import { t, type Lang } from '@/i18n';
 import { savePlace } from './forecastStorage';
 import { loadProfile, saveProfile } from './profileStorage';
 import { SAMPLE_IDS, SAMPLE_KEY, SAMPLE_PLACES, sampleProfile, type SampleId } from './samples';
-
-const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
+import { BUTTON } from './styles';
 
 function currentSample(): SampleId | null {
   try {

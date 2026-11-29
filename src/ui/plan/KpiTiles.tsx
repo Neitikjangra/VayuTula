@@ -4,9 +4,9 @@ import { useMemo } from 'react';
 import health from '@/config/health-library.json';
 import type { Forecast } from '@/domain';
 import { airBand, dashboardKpis } from '@/engine/dashboard';
-import { format, t, type Lang, type MessageKey } from '@/i18n';
+import { format, t, type Lang } from '@/i18n';
 import { formatNumber, hourLabel } from '../format';
-import { BAND_COLOUR, Ring } from './Ring';
+import { BAND_COLOUR, BAND_KEY, Ring } from './Ring';
 
 const WHO_24H = health.values.who24hPm25.value;
 /** The WHO multiple at which the ring is full. */
@@ -70,7 +70,7 @@ export function KpiTiles({
   nowIso: string;
 }) {
   const k = useMemo(() => dashboardKpis(forecast, nowIso, WHO_24H), [forecast, nowIso]);
-  const band = (v: number) => t(lang, `band.${airBand(v, WHO_24H)}` as MessageKey);
+  const band = (v: number) => t(lang, BAND_KEY[airBand(v, WHO_24H)]);
   const colour = (v: number) => BAND_COLOUR[airBand(v, WHO_24H)];
   const n = (v: number) => formatNumber(v, lang);
   return (

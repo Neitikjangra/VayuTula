@@ -29,6 +29,19 @@ export function eventsAt(hour: number, count: number, schedule: number[]): numbe
   return n;
 }
 
+/** Adds `value` µg/h to one room at one hour (ignores an index outside the grid). */
+function addAt(out: number[][], room: number, t: number, value: number): void {
+  const row = out[room];
+  if (row && t < row.length) row[t] = (row[t] ?? 0) + value;
+}
+
+/** A source that happens a set number of times a day at scheduled hours. */
+interface Scheduled {
+  perEvent: number;
+  count: number;
+  schedule: number[];
+}
+
 function addCooking(s: Scenario, timeline: Timeline, cfg: AppConfig, out: number[][]): void {
   const f = cfg.factors;
   const chimney = s.cooking.chimney ? 1 - f.behaviour.chimneyCapture.value : 1;
@@ -41,21 +54,14 @@ function addCooking(s: Scenario, timeline: Timeline, cfg: AppConfig, out: number
   timeline.localHours.forEach((hour, t) => {
     const meals = s.cooking.mealHours.filter((h) => h === hour).length;
     if (meals === 0) return;
-    out[main]![t]! += meals * perMeal * (1 - leak);
-    if (leak > 0) out[living]![t]! += meals * perMeal * leak;
+    addAt(out, main, t, meals * perMeal * (1 - leak));
+    if (leak > 0) addAt(out, living, t, meals * perMeal * leak);
   });
 }
 
-function addScheduled(
-  target: number,
-  perEvent: number,
-  count: number,
-  schedule: number[],
-  timeline: Timeline,
-  out: number[][],
-): void {
+function addScheduled(target: number, e: Scheduled, timeline: Timeline, out: number[][]): void {
   timeline.localHours.forEach((hour, t) => {
-    out[target]![t]! += eventsAt(hour, count, schedule) * perEvent;
+    addAt(out, target, t, eventsAt(hour, e.count, e.schedule) * e.perEvent);
   });
 }
 
@@ -68,7 +74,7 @@ function addCoils(s: Scenario, timeline: Timeline, cfg: AppConfig, out: number[]
   const targets = bedrooms.length > 0 ? bedrooms : [0];
   timeline.localHours.forEach((hour, t) => {
     if (!hours.includes(hour)) return;
-    for (const r of targets) out[r]![t]! += perHour;
+    for (const r of targets) addAt(out, r, t, perHour);
   });
 }
 
@@ -78,25 +84,20 @@ export function sourceSeries(s: Scenario, timeline: Timeline, cfg: AppConfig): n
   const living = Math.max(roomIndex(s, 'living'), 0);
   const f = cfg.factors;
   addCooking(s, timeline, cfg, out);
-  addScheduled(
-    living,
-    f.emission.incensePerStick.value,
-    s.incensePerDay,
-    f.schedules.incenseHours.value,
-    timeline,
-    out,
-  );
+  const incense: Scheduled = {
+    perEvent: f.emission.incensePerStick.value,
+    count: s.incensePerDay,
+    schedule: f.schedules.incenseHours.value,
+  };
+  addScheduled(living, incense, timeline, out);
   addCoils(s, timeline, cfg, out);
   if (s.smokerIndoors) {
-    const count = f.behaviour.cigarettesPerDayIndoors.value;
-    addScheduled(
-      living,
-      f.emission.cigarette.value,
-      count,
-      f.schedules.smokingHours.value,
-      timeline,
-      out,
-    );
+    const smoking: Scheduled = {
+      perEvent: f.emission.cigarette.value,
+      count: f.behaviour.cigarettesPerDayIndoors.value,
+      schedule: f.schedules.smokingHours.value,
+    };
+    addScheduled(living, smoking, timeline, out);
   }
   return out;
 }

@@ -105,7 +105,9 @@ export function healthyModels(now: number = Date.now()): string[] {
   const models = modelsToTry();
   const healthy = models.filter((model) => (coolingUntil.get(model) ?? 0) <= now);
   if (healthy.length > 0) return healthy;
-  const soonest = [...models].sort((a, b) => coolingUntil.get(a)! - coolingUntil.get(b)!)[0];
+  const soonest = [...models].sort(
+    (a, b) => (coolingUntil.get(a) ?? 0) - (coolingUntil.get(b) ?? 0),
+  )[0];
   return soonest ? [soonest] : [];
 }
 

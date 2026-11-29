@@ -10,6 +10,7 @@ import { Badges, actionTitle } from './ActionCard';
 import type { PlanData } from './planData';
 import { TulaScale } from './TulaScale';
 import { WhyPanel } from './WhyPanel';
+import { BUTTON } from '../styles';
 
 /** Built-in reason from the engine's displayed numbers, used when there is no AI text. */
 export function templateReason(lang: Lang, c: PlanCandidate): string {
@@ -52,8 +53,7 @@ function Reason({
 const OUTLINE_BUTTON =
   'min-h-11 self-start rounded-lg border border-line-strong px-4 py-2 text-base font-medium text-fg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 
-const DONE_BUTTON =
-  'min-h-11 self-start rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
+const DONE_BUTTON = `${BUTTON} self-start`;
 
 /** "Mark as done" / "Done": ticks the step for today's Tula meter (aria-pressed). */
 function DoneToggle({ lang, done, onToggle }: { lang: Lang; done: boolean; onToggle: () => void }) {

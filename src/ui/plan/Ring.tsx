@@ -1,4 +1,13 @@
 import type { AirBand } from '@/engine/dashboard';
+import type { MessageKey } from '@/i18n';
+
+/** The words for each air band. */
+export const BAND_KEY: Record<AirBand, MessageKey> = {
+  good: 'band.good',
+  moderate: 'band.moderate',
+  high: 'band.high',
+  veryHigh: 'band.veryHigh',
+};
 
 /** Neon colour for each air band (decorative; every value is also written out). */
 export const BAND_COLOUR: Record<AirBand, string> = {

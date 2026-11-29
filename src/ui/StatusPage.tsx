@@ -5,6 +5,7 @@ import { t, type MessageKey } from '@/i18n';
 import { BrandLogo } from './BrandLogo';
 import { LanguageToggle } from './LanguageToggle';
 import { useLang } from './useLang';
+import { BUTTON } from './styles';
 
 interface Props {
   heading: MessageKey;
@@ -12,9 +13,6 @@ interface Props {
   /** Shown as a "Try again" button when given (error page). */
   onRetry?: () => void;
 }
-
-const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 
 /** A friendly full page for "not found" and "something went wrong", in the chosen language. */
 export function StatusPage({ heading, body, onRetry }: Props) {

@@ -43,6 +43,42 @@ function cleanestWindow(timeline: Timeline, cfg: AppConfig): HourRange | null {
   return first === undefined ? null : oneHour(timeline.localHours[first] ?? 0);
 }
 
+type ModifiesType = ActionDef['modifies']['type'];
+
+/** What a time window can depend on. */
+interface WindowCtx {
+  s: Scenario;
+  now: number;
+  timeline: Timeline;
+  cfg: AppConfig;
+}
+
+function coilWindow({ cfg }: WindowCtx): HourRange {
+  const hours = cfg.factors.schedules.coilHours.value;
+  return { fromHour: hours[0] ?? 21, toHour: ((hours.at(-1) ?? 4) + 1) % 24 };
+}
+
+function incenseWindow({ cfg, now }: WindowCtx): HourRange | null {
+  const hour = nextOf(cfg.factors.schedules.incenseHours.value, now);
+  return hour === null ? null : oneHour(hour);
+}
+
+const atMeal = ({ s, now }: WindowCtx) => cookingWindow(s, now, 0);
+
+/** Each action type's window; types not listed are all-day or one-off. */
+const WINDOWS: Partial<Record<ModifiesType, (ctx: WindowCtx) => HourRange | null>> = {
+  runPurifier: ({ s }) => purifierWindow(s),
+  addPurifier: ({ s }) => purifierWindow(s),
+  airAtCleanestHour: ({ timeline, cfg }) => cleanestWindow(timeline, cfg),
+  airKitchenAfterMeals: ({ s, now }) => cookingWindow(s, now, 1),
+  closeKitchenDoor: atMeal,
+  addChimney: atMeal,
+  scaleCooking: atMeal,
+  setIncense: incenseWindow,
+  replaceCoil: coilWindow,
+  skipCoil: coilWindow,
+};
+
 /** When to do an action today (FR-6). Null for all-day or one-off actions. */
 export function timeWindowFor(
   profile: Profile,
@@ -50,33 +86,10 @@ export function timeWindowFor(
   timeline: Timeline,
   cfg: AppConfig,
 ): HourRange | null {
-  const now = timeline.localHours[0] ?? 0;
+  const windowOf = WINDOWS[action.modifies.type];
+  if (!windowOf) return null;
   const s = applyModifies(baselineScenario(profile, cfg), action.modifies, cfg);
-  const schedules = cfg.factors.schedules;
-  switch (action.modifies.type) {
-    case 'runPurifier':
-    case 'addPurifier':
-      return purifierWindow(s);
-    case 'airAtCleanestHour':
-      return cleanestWindow(timeline, cfg);
-    case 'airKitchenAfterMeals':
-      return cookingWindow(s, now, 1);
-    case 'closeKitchenDoor':
-    case 'addChimney':
-    case 'scaleCooking':
-      return cookingWindow(s, now, 0);
-    case 'setIncense': {
-      const hour = nextOf(schedules.incenseHours.value, now);
-      return hour === null ? null : oneHour(hour);
-    }
-    case 'replaceCoil':
-    case 'skipCoil': {
-      const hours = schedules.coilHours.value;
-      return { fromHour: hours[0] ?? 21, toHour: ((hours.at(-1) ?? 4) + 1) % 24 };
-    }
-    default:
-      return null;
-  }
+  return windowOf({ s, now: timeline.localHours[0] ?? 0, timeline, cfg });
 }
 
 /** Keeps the best-ranked action of each choice group (bus vs metro, skip vs one incense stick). */
