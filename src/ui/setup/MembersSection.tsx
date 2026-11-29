@@ -15,7 +15,7 @@ function MemberRow({ lang, draft, member, onChange }: Props & { member: DraftMem
   const update = (patch: Partial<DraftMember>) => onChange(updateMember(draft, member.id, patch));
   const ages = AGE_GROUPS.map((value) => ({ value, label: t(lang, `age.${value}`) }));
   return (
-    <li className="flex flex-col gap-3 border-b border-slate-200 pb-3 last:border-0">
+    <li className="flex flex-col gap-3 border-b border-neutral-200 pb-3 last:border-0">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <TextField
           label={t(lang, 'member.label')}

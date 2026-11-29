@@ -28,11 +28,11 @@ const WhatIf = dynamic(() => import('./WhatIf'), { ssr: false });
 function Message({ lang, message }: { lang: Lang; message: MessageKey }) {
   return (
     <div className="flex flex-col items-start gap-2">
-      <p className="text-base text-slate-800">{t(lang, message)}</p>
+      <p className="text-base text-neutral-800">{t(lang, message)}</p>
       {message === 'plan.noProfile' && (
         <Link
           href="/setup"
-          className="min-h-11 rounded-lg bg-sky-900 px-4 py-2 text-base font-medium text-white"
+          className="min-h-11 rounded-lg bg-ink px-4 py-2 text-base font-medium text-white"
         >
           {t(lang, 'nav.setup')}
         </Link>
@@ -77,11 +77,11 @@ type SectionProps = Omit<ListProps, 'plan' | 'done' | 'toggle'>;
 
 function AllActions({ lang, profile, data }: SectionProps) {
   return (
-    <details className="rounded-xl border border-slate-300 bg-white p-4">
-      <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold text-slate-900">
+    <details className="rounded-xl border border-neutral-300 bg-white p-4">
+      <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold text-ink">
         {t(lang, 'plan.allActions')}
       </summary>
-      <p className="mb-3 text-base text-slate-700">{t(lang, 'plan.intro')}</p>
+      <p className="mb-3 text-base text-neutral-700">{t(lang, 'plan.intro')}</p>
       <ol className="flex flex-col gap-3">
         {data.ranked.map((r) => (
           <ActionCard key={r.action.id} lang={lang} ranked={r} members={profile.members} />
@@ -105,9 +105,9 @@ function TodayPlan({ lang, profile, data }: SectionProps) {
   const totals = todayTotals(planSteps(plan, data), done);
   return (
     <>
-      <p className="text-base text-slate-700">{t(lang, 'plan.todayIntro')}</p>
+      <p className="text-base text-neutral-700">{t(lang, 'plan.todayIntro')}</p>
       {writing && (
-        <p role="status" className="text-sm text-slate-700">
+        <p role="status" className="text-sm text-neutral-700">
           {t(lang, 'plan.writing')}
         </p>
       )}
@@ -133,11 +133,11 @@ export default function PlanSection({ forecast }: { forecast: Forecast | null })
     <section aria-labelledby="plan-heading" className="flex flex-col gap-4">
       {profile && <NudgeBanner lang={lang} profile={profile} />}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="plan-heading" className="text-2xl font-bold text-slate-900">
+        <h2 id="plan-heading" className="text-2xl font-bold text-ink">
           {t(lang, 'plan.todayHeading')}
         </h2>
         {profile && (
-          <Link href="/setup" className="text-base font-medium text-sky-900 underline">
+          <Link href="/setup" className="text-base font-medium text-ink underline">
             {t(lang, 'nav.editHome')}
           </Link>
         )}

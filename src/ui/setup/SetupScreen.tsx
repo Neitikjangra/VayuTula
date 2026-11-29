@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { t, type Lang } from '@/i18n';
 import { LanguageToggle } from '../LanguageToggle';
 import { loadProfile } from '../profileStorage';
+import { BrandLogo } from '../BrandLogo';
 import { useLang } from '../useLang';
 import { SECONDARY_BUTTON } from './fields';
 import { IntakePanel } from './IntakePanel';
@@ -18,14 +19,15 @@ function SetupHeader({ lang }: { lang: Lang }) {
   return (
     <>
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <Link href="/" className="text-base font-medium text-sky-900 underline">
+        <Link href="/" className="flex items-center gap-3 text-base font-medium text-ink underline">
+          <BrandLogo lang={lang} size="sm" />
           {t(lang, 'nav.back')}
         </Link>
         <LanguageToggle />
       </header>
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold text-slate-900">{t(lang, 'setup.title')}</h1>
-        <p className="text-base text-slate-700">{t(lang, 'setup.intro')}</p>
+        <h1 className="text-3xl font-bold text-ink">{t(lang, 'setup.title')}</h1>
+        <p className="text-base text-neutral-700">{t(lang, 'setup.intro')}</p>
       </div>
     </>
   );
@@ -43,7 +45,7 @@ function FallbackNotice({ lang }: { lang: Lang }) {
   return (
     <p
       role="status"
-      className="rounded-lg border border-slate-500 bg-white p-3 text-base text-slate-900"
+      className="rounded-lg border border-neutral-500 bg-white p-3 text-base text-ink"
     >
       {t(lang, 'setup.fallback')}
     </p>

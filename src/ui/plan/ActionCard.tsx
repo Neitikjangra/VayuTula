@@ -15,8 +15,10 @@ export function actionTitle(lang: Lang, id: string): string {
 export function Badges({ lang, ranked }: { lang: Lang; ranked: RankedAction }) {
   const tula = displayTula(ranked.tula);
   return (
-    <p className="flex flex-wrap items-center gap-2 text-sm text-slate-800">
-      <span className="rounded-full border border-slate-500 px-2 py-0.5">
+    <p className="flex flex-wrap items-center gap-2 text-sm text-neutral-800">
+      <span
+        className={`rounded-full border border-ink px-2 py-0.5 font-medium text-ink ${ranked.action.costTier === 0 ? 'bg-lime' : 'bg-violet-soft'}`}
+      >
         {t(lang, `tier.${ranked.action.costTier}`)}
       </span>
       <span>
@@ -24,7 +26,7 @@ export function Badges({ lang, ranked }: { lang: Lang; ranked: RankedAction }) {
       </span>
       {tula.provisional && (
         <span
-          className="rounded-full border border-amber-800 bg-amber-50 px-2 py-0.5 font-medium text-amber-950"
+          className="rounded-full border border-orange bg-orange-soft px-2 py-0.5 font-medium text-ink"
           title={t(lang, 'tula.provisionalHint')}
         >
           {t(lang, 'tula.provisional')}
@@ -45,10 +47,8 @@ export function ActionCard({
   members: Member[];
 }) {
   return (
-    <li className="flex flex-col gap-3 rounded-xl border border-slate-300 bg-white p-4">
-      <h3 className="text-lg font-semibold text-slate-900">
-        {actionTitle(lang, ranked.action.id)}
-      </h3>
+    <li className="flex flex-col gap-3 rounded-xl border border-neutral-300 bg-white p-4">
+      <h3 className="text-lg font-semibold text-ink">{actionTitle(lang, ranked.action.id)}</h3>
       <Badges lang={lang} ranked={ranked} />
       <TulaScale lang={lang} tula={displayTula(ranked.tula)} members={members} />
     </li>

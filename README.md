@@ -405,6 +405,7 @@ Vercel, from `main`. Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, `GEMIN
 - English / Hindi toggle sets `<html lang>`; every UI string comes from `src/i18n/` (a lint rule blocks hard-coded text in components).
 - Visible focus outline; 44 px minimum touch targets; every input has a label; the why panel is a button with `aria-expanded`.
 - Ticks are buttons with `aria-pressed`; Today's balance shows its totals as text in an `aria-live` region (the tipping beam is decorative).
+- Brand palette (ink #191919, lime #D8FD53, violet #C875F0, with pink, orange and blue accents; logo teal #0E5C5C) is defined once in `src/app/globals.css`. Text on every fill is ink or white, so contrast stays WCAG AA (ink on lime ≈ 16:1, on violet ≈ 6:1); focus rings use a deep violet. Logo and app icons are built from `assets/brand/vayutula-logo.png` by `scripts/make-icons.mjs`.
 - Every value is shown as text, never by colour alone; plan, forecast and chat updates are announced with `aria-live`.
 - Works at 360 px with no sideways scrolling (tested); axe finds no WCAG 2.1 A or AA violations on the tested pages.
 

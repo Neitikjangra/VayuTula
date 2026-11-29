@@ -50,12 +50,12 @@ export function ReplanDiff({
   return (
     <section
       aria-labelledby="replan-heading"
-      className="flex flex-col gap-2 rounded-xl border-2 border-amber-700 bg-amber-50 p-4"
+      className="flex flex-col gap-2 rounded-xl border-2 border-orange bg-orange-soft p-4"
     >
-      <h3 id="replan-heading" className="text-lg font-semibold text-slate-900">
+      <h3 id="replan-heading" className="text-lg font-semibold text-ink">
         {t(lang, 'replan.heading')}
       </h3>
-      <ul className="flex list-disc flex-col gap-1 pl-5 text-base text-slate-900">
+      <ul className="flex list-disc flex-col gap-1 pl-5 text-base text-ink">
         {lines(lang, diff).map((line) => (
           <li key={line}>{line}</li>
         ))}
@@ -63,7 +63,7 @@ export function ReplanDiff({
       <button
         type="button"
         onClick={dismiss}
-        className="min-h-11 self-start rounded-lg border border-slate-700 px-4 py-2 text-base font-medium text-slate-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
+        className="min-h-11 self-start rounded-lg border border-neutral-700 px-4 py-2 text-base font-medium text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep"
       >
         {t(lang, 'replan.dismiss')}
       </button>

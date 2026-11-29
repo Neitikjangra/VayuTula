@@ -45,13 +45,13 @@ function PurifierChecks({ lang, profile }: { lang: Lang; profile: Profile }) {
   const checks = useMemo(() => purifierChecks(profile, appConfig), [profile]);
   return (
     <div className="flex flex-col gap-2">
-      <h4 className="text-base font-semibold text-slate-900">{t(lang, 'purifierCheck.heading')}</h4>
-      <ul className="flex flex-col gap-2 text-base text-slate-900">
+      <h4 className="text-base font-semibold text-ink">{t(lang, 'purifierCheck.heading')}</h4>
+      <ul className="flex flex-col gap-2 text-base text-ink">
         {checks.map((c) => (
           <li key={c.roomId}>{checkLines(lang, c).join(' ')}</li>
         ))}
       </ul>
-      <p className="text-sm text-slate-700">{t(lang, 'purifierCheck.note')}</p>
+      <p className="text-sm text-neutral-700">{t(lang, 'purifierCheck.note')}</p>
     </div>
   );
 }
@@ -59,7 +59,7 @@ function PurifierChecks({ lang, profile }: { lang: Lang; profile: Profile }) {
 /** Each bedroom's estimate, and with its purifier on where there is one. */
 function NightList({ lang, nights }: { lang: Lang; nights: BedroomNight[] }) {
   return (
-    <ul className="flex flex-col gap-2 text-base text-slate-900">
+    <ul className="flex flex-col gap-2 text-base text-ink">
       {nights.map((n) => (
         <li key={n.roomId} className="flex flex-col gap-1">
           <span className="font-medium">
@@ -98,19 +98,21 @@ export default function HomeAir({ lang, profile, forecast, nowIso }: Props) {
   return (
     <section
       aria-labelledby="home-air-heading"
-      className="flex flex-col gap-3 rounded-xl border border-slate-300 bg-white p-4"
+      className="flex flex-col gap-3 rounded-xl border border-neutral-300 bg-white p-4"
     >
-      <h3 id="home-air-heading" className="text-lg font-semibold text-slate-900">
+      <h3 id="home-air-heading" className="text-lg font-semibold text-ink">
         {t(lang, 'homeAir.heading')}
       </h3>
-      {nights.length === 0 && <p className="text-base text-slate-800">{t(lang, 'homeAir.none')}</p>}
+      {nights.length === 0 && (
+        <p className="text-base text-neutral-800">{t(lang, 'homeAir.none')}</p>
+      )}
       <NightList lang={lang} nights={nights} />
       {facts.map((id) => (
-        <p key={id} className="text-base text-slate-800">
+        <p key={id} className="text-base text-neutral-800">
           {statement(lang, id)}
         </p>
       ))}
-      <p className="text-sm text-slate-700">{t(lang, 'homeAir.note')}</p>
+      <p className="text-sm text-neutral-700">{t(lang, 'homeAir.note')}</p>
       <PurifierChecks lang={lang} profile={profile} />
     </section>
   );

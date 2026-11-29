@@ -28,10 +28,10 @@ function DayRow({ day, peak, timeZone, lang }: DayProps) {
     <section aria-labelledby={headingId} className="flex flex-col gap-2">
       <h4
         id={headingId}
-        className="flex flex-wrap items-baseline justify-between gap-2 text-base font-semibold text-slate-900"
+        className="flex flex-wrap items-baseline justify-between gap-2 text-base font-semibold text-ink"
       >
         <span>{dayLabel}</span>
-        <span className="font-normal text-slate-700">
+        <span className="font-normal text-neutral-700">
           {format(lang, 'forecast.dayRange', range)}
         </span>
       </h4>
@@ -39,19 +39,19 @@ function DayRow({ day, peak, timeZone, lang }: DayProps) {
         role="region"
         tabIndex={0}
         aria-label={format(lang, 'forecast.hourlyLabel', { day: dayLabel })}
-        className="overflow-x-auto rounded-lg border border-slate-200 bg-white"
+        className="overflow-x-auto rounded-lg border border-neutral-200 bg-white"
       >
         <ol className="flex gap-1 p-2">
           {day.hours.map((hour) => (
             <li key={hour.time} className="flex w-11 shrink-0 flex-col items-center gap-1 text-xs">
-              <span className="text-slate-700">{formatHour(hour.time, timeZone, lang)}</span>
+              <span className="text-neutral-700">{formatHour(hour.time, timeZone, lang)}</span>
               <span aria-hidden="true" className="flex h-12 items-end">
                 <span
-                  className="block w-3 rounded-t bg-sky-700"
+                  className="block w-3 rounded-t bg-violet"
                   style={{ height: barHeight(hour.pm25, peak) }}
                 />
               </span>
-              <span className="font-semibold text-slate-900">{formatNumber(hour.pm25, lang)}</span>
+              <span className="font-semibold text-ink">{formatNumber(hour.pm25, lang)}</span>
             </li>
           ))}
         </ol>

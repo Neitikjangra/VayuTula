@@ -25,7 +25,7 @@ export function DeleteDataButton() {
     <button
       type="button"
       onClick={onClick}
-      className="min-h-11 self-start rounded-lg border border-red-900 px-4 py-2 text-base font-medium text-red-900 hover:bg-red-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
+      className="min-h-11 self-start rounded-lg border border-red-900 px-4 py-2 text-base font-medium text-red-900 hover:bg-red-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep"
     >
       {t(lang, 'data.delete')}
     </button>

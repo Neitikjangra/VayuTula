@@ -6,6 +6,7 @@ import { appConfig } from '@/config';
 import { mergeFlats } from '@/engine/society';
 import { format, t, type Lang } from '@/i18n';
 import { formatNumber } from '../format';
+import { BrandLogo } from '../BrandLogo';
 import { LanguageToggle } from '../LanguageToggle';
 import { CopyButton, SHARE_BUTTON } from '../share/CopyButton';
 import { whatsappLink } from '../share/shareMessage';
@@ -43,7 +44,7 @@ function Notes({ lang, r }: { lang: Lang; r: Result }) {
   return (
     // The status wraps the list: a role on the <ul> itself would hide its items from the list.
     <div role="status">
-      <ul className="flex flex-col gap-1 text-base text-slate-900">
+      <ul className="flex flex-col gap-1 text-base text-ink">
         {notes.map((n) => (
           <li key={n}>{n}</li>
         ))}
@@ -55,13 +56,13 @@ function Notes({ lang, r }: { lang: Lang; r: Result }) {
 function Output({ lang, message }: { lang: Lang; message: string }) {
   return (
     <div className="flex flex-col gap-2">
-      <label className="flex flex-col gap-1 text-sm font-medium text-slate-900">
+      <label className="flex flex-col gap-1 text-sm font-medium text-ink">
         {t(lang, 'society.preview')}
         <textarea
           readOnly
           value={message}
           rows={12}
-          className="w-full rounded-lg border border-slate-500 bg-slate-50 p-3 text-base font-normal text-slate-900"
+          className="w-full rounded-lg border border-neutral-500 bg-surface p-3 text-base font-normal text-ink"
         />
       </label>
       <div className="flex flex-wrap items-center gap-2">
@@ -69,7 +70,7 @@ function Output({ lang, message }: { lang: Lang; message: string }) {
           href={whatsappLink(message)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${SHARE_BUTTON} bg-emerald-800 text-white`}
+          className={`${SHARE_BUTTON} border-2 border-ink bg-lime text-ink`}
         >
           {t(lang, 'share.whatsapp')}
         </a>
@@ -92,7 +93,7 @@ function CodesInput({ lang, text, onText, onCombine }: InputProps) {
   const [mine] = useState(loadFlatCode);
   return (
     <>
-      <label htmlFor={id} className="text-sm font-medium text-slate-900">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
         {t(lang, 'society.codesLabel')}
       </label>
       <textarea
@@ -100,23 +101,19 @@ function CodesInput({ lang, text, onText, onCombine }: InputProps) {
         rows={6}
         value={text}
         onChange={(e) => onText(e.target.value)}
-        className="w-full rounded-lg border border-slate-500 bg-white p-3 font-mono text-sm text-slate-900"
+        className="w-full rounded-lg border border-neutral-500 bg-white p-3 font-mono text-sm text-ink"
       />
       <div className="flex flex-wrap gap-2">
         {mine && !text.includes(mine) && (
           <button
             type="button"
             onClick={() => onText(text.trim() ? `${text.trim()}\n${mine}` : mine)}
-            className={`${SHARE_BUTTON} border border-sky-900 text-sky-900`}
+            className={`${SHARE_BUTTON} border border-ink text-ink`}
           >
             {t(lang, 'society.addMine')}
           </button>
         )}
-        <button
-          type="button"
-          onClick={onCombine}
-          className={`${SHARE_BUTTON} bg-sky-900 text-white`}
-        >
+        <button type="button" onClick={onCombine} className={`${SHARE_BUTTON} bg-ink text-white`}>
           {t(lang, 'society.combine')}
         </button>
       </div>
@@ -132,13 +129,14 @@ export default function SocietyPack() {
   return (
     <main id="main" className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <Link href="/" className="text-base font-medium text-sky-900 underline">
+        <Link href="/" className="flex items-center gap-3 text-base font-medium text-ink underline">
+          <BrandLogo lang={lang} size="sm" />
           {t(lang, 'society.back')}
         </Link>
         <LanguageToggle />
       </header>
-      <h1 className="text-3xl font-bold text-slate-900">{t(lang, 'society.heading')}</h1>
-      <p className="text-base text-slate-800">{t(lang, 'society.intro')}</p>
+      <h1 className="text-3xl font-bold text-ink">{t(lang, 'society.heading')}</h1>
+      <p className="text-base text-neutral-800">{t(lang, 'society.intro')}</p>
       <CodesInput
         lang={lang}
         text={text}

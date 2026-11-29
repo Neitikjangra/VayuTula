@@ -66,7 +66,7 @@ export function OccupancyRows({ lang, draft, room, onRoomChange }: Props) {
   };
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="text-sm font-medium text-slate-900">{t(lang, 'room.occupancy')}</legend>
+      <legend className="text-sm font-medium text-ink">{t(lang, 'room.occupancy')}</legend>
       {rows.map((row, i) => (
         <OccupancyRow
           key={i}

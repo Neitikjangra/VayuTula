@@ -16,7 +16,7 @@ interface Props {
 export function PlaceSection({ lang, draft, onPlace }: Props) {
   return (
     <FieldGroup legend={t(lang, 'place.heading')}>
-      <p className="text-base text-slate-900">
+      <p className="text-base text-ink">
         {draft.city ? format(lang, 'place.current', { place: draft.city }) : t(lang, 'place.none')}
       </p>
       <LocationSearch onSelect={onPlace} />

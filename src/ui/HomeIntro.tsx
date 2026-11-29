@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import type { Forecast } from '@/domain';
 import { t } from '@/i18n';
+import { BrandLogo } from './BrandLogo';
 import { ForecastPanel } from './ForecastPanel';
 import { LanguageToggle } from './LanguageToggle';
 import { PlanSectionClient } from './plan/PlanSectionClient';
@@ -19,14 +20,17 @@ export function HomeIntro() {
   const [forecast, setForecast] = useState<Forecast | null>(null);
   return (
     <main id="main" className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-4 py-8">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900">{t(lang, 'app.name')}</h1>
-          <p className="text-base text-slate-700">{t(lang, 'app.tagline')}</p>
+      <header className="flex flex-col gap-4 rounded-3xl bg-ink p-5 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1>
+            <BrandLogo lang={lang} decorative />
+            <span className="sr-only">{t(lang, 'app.name')}</span>
+          </h1>
+          <LanguageToggle />
         </div>
-        <LanguageToggle />
+        <p className="text-3xl leading-tight font-bold text-white">{t(lang, 'app.tagline')}</p>
+        <p className="text-base leading-relaxed text-neutral-300">{t(lang, 'home.promise')}</p>
       </header>
-      <p className="text-lg leading-relaxed text-slate-900">{t(lang, 'home.promise')}</p>
       <PlanSectionClient forecast={forecast} />
       <ForecastPanel onForecast={setForecast} />
       {forecast && <ShareOutlook lang={lang} forecast={forecast} />}

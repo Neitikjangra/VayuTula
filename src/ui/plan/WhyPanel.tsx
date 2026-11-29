@@ -22,13 +22,13 @@ function show(value: number | number[], lang: Lang): string {
 function SourceLink({ lang, source }: { lang: Lang; source: string }) {
   if (!/^https?:\/\//.test(source)) {
     return (
-      <span className="text-slate-700">
+      <span className="text-neutral-700">
         {source === 'TODO' ? t(lang, 'why.sourceTodo') : source}
       </span>
     );
   }
   return (
-    <a href={source} target="_blank" rel="noopener noreferrer" className="text-sky-900 underline">
+    <a href={source} target="_blank" rel="noopener noreferrer" className="text-ink underline">
       {new URL(source).hostname.replace(/^www\./, '')}
     </a>
   );
@@ -75,7 +75,7 @@ export function WhyPanel({ lang, id, ranked, candidate, data, budget }: Props) {
   return (
     <div
       id={id}
-      className="flex flex-col gap-3 rounded-lg border border-slate-300 bg-slate-50 p-3 text-base text-slate-900"
+      className="flex flex-col gap-3 rounded-lg border border-neutral-300 bg-surface p-3 text-base text-ink"
     >
       <h4 className="font-semibold">{t(lang, 'why.inputs')}</h4>
       <ul className="flex flex-col gap-1 text-sm">

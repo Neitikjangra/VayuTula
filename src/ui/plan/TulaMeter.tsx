@@ -13,10 +13,10 @@ function Beam({ tilt }: { tilt: number }) {
   return (
     <div aria-hidden="true" className="flex flex-col items-center py-2">
       <div
-        className="h-2 w-48 rounded-full bg-sky-900 transition-transform duration-500 motion-reduce:transition-none"
+        className="h-2 w-48 rounded-full bg-ink transition-transform duration-500 motion-reduce:transition-none"
         style={{ transform: `rotate(${-tilt * MAX_TILT_DEG}deg)` }}
       />
-      <div className="h-0 w-0 border-x-8 border-b-[14px] border-x-transparent border-b-sky-900" />
+      <div className="h-0 w-0 border-x-8 border-b-[14px] border-x-transparent border-b-ink" />
     </div>
   );
 }
@@ -32,7 +32,7 @@ function PerPerson({
 }) {
   if (totals.inhaledTotal === 0) return null;
   return (
-    <details className="text-sm text-slate-800">
+    <details className="text-sm text-neutral-800">
       <summary className="min-h-11 cursor-pointer py-2 font-medium">
         {t(lang, 'meter.perPerson')}
       </summary>
@@ -63,13 +63,13 @@ export function TulaMeter({
   return (
     <section
       aria-labelledby="meter-heading"
-      className="flex flex-col gap-1 rounded-xl border-2 border-emerald-800 bg-emerald-50 p-4"
+      className="flex flex-col gap-1 rounded-xl border-2 border-ink bg-lime p-4"
     >
-      <h3 id="meter-heading" className="text-lg font-semibold text-slate-900">
+      <h3 id="meter-heading" className="text-lg font-semibold text-ink">
         {t(lang, 'meter.heading')}
       </h3>
       <Beam tilt={meterTilt(totals)} />
-      <div aria-live="polite" className="flex flex-col gap-1 text-base text-slate-900">
+      <div aria-live="polite" className="flex flex-col gap-1 text-base text-ink">
         <p className="font-medium">
           {format(lang, 'meter.progress', { done: totals.done, total: totals.total })}
         </p>
@@ -85,7 +85,7 @@ export function TulaMeter({
         )}
       </div>
       <PerPerson lang={lang} totals={totals} members={members} />
-      <p className="text-sm text-slate-700">{t(lang, 'meter.note')}</p>
+      <p className="text-sm text-neutral-700">{t(lang, 'meter.note')}</p>
     </section>
   );
 }

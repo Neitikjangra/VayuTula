@@ -3,7 +3,7 @@
 import { t, type Lang } from '@/i18n';
 
 const SAVE_BUTTON =
-  'min-h-12 rounded-lg bg-sky-900 px-5 py-3 text-lg font-semibold text-white hover:bg-sky-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sky-800';
+  'min-h-12 rounded-lg bg-ink px-5 py-3 text-lg font-semibold text-white hover:bg-neutral-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep';
 
 interface Props {
   lang: Lang;
