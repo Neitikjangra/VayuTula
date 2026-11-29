@@ -190,9 +190,13 @@ async function firstAnswer(request: Timed): Promise<string | undefined> {
   if (!process.env.GEMINI_API_KEY) throw new AiError('no_key');
   for (const model of healthyModels()) {
     if (request.deadline - Date.now() < MIN_CALL_MS) throw new AiError('timeout');
+    const started = Date.now();
     try {
       return await askWithRetry(model, request);
     } catch (error) {
+      // Model name, failure kind and time only: never the prompt, the reply or the key.
+      const kind = error instanceof AiError ? error.kind : 'unexpected';
+      console.warn(`[ai] ${model} ${kind} after ${Date.now() - started} ms`);
       if (!(error instanceof AiError) || !(error.kind in COOL_DOWN_MS)) throw error;
       coolDown(model, error.kind as keyof typeof COOL_DOWN_MS);
     }
