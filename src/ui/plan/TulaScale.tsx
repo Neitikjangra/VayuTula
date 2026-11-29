@@ -46,14 +46,14 @@ interface PanProps {
 function Pan({ title, lang, lines, accent }: PanProps) {
   return (
     <div
-      className={`flex flex-col gap-1 rounded-xl border border-t-8 border-neutral-300 bg-surface p-3 ${PAN_ACCENT[accent]}`}
+      className={`flex flex-col gap-1 rounded-xl border border-t-8 border-line bg-panel-2 p-3 ${PAN_ACCENT[accent]}`}
     >
-      <dt className="flex items-baseline justify-between gap-2 text-sm font-semibold text-ink">
+      <dt className="flex items-baseline justify-between gap-2 text-sm font-semibold text-fg">
         <span>{title}</span>
-        <span className="text-xs font-normal text-neutral-700">{t(lang, 'tula.estimate')}</span>
+        <span className="text-xs font-normal text-muted">{t(lang, 'tula.estimate')}</span>
       </dt>
       {lines.map((line) => (
-        <dd key={line} className="text-base text-ink">
+        <dd key={line} className="text-base text-fg">
           {line}
         </dd>
       ))}
@@ -64,7 +64,7 @@ function Pan({ title, lang, lines, accent }: PanProps) {
 /** Breathe-in for each family member, behind a disclosure. */
 function PerPerson({ lang, tula, members }: Props) {
   return (
-    <details className="text-sm text-neutral-800">
+    <details className="text-sm text-muted">
       <summary className="min-h-11 cursor-pointer py-2 font-medium">
         {t(lang, 'tula.perPerson')}
       </summary>

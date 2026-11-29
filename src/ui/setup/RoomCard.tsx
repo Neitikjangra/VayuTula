@@ -85,7 +85,7 @@ interface Props {
 export function RoomCard({ lang, draft, room, purifiers, onChange }: Props) {
   const update: Update = (patch) => onChange(updateRoom(draft, room.id, patch));
   return (
-    <li className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-3">
+    <li className="flex flex-col gap-3 rounded-lg border border-line p-3">
       <RoomBasics lang={lang} room={room} update={update} />
       <PurifierFields lang={lang} room={room} purifiers={purifiers} update={update} />
       <OccupancyRows lang={lang} draft={draft} room={room} onRoomChange={update} />

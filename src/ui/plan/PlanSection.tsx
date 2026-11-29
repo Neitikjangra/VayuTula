@@ -15,6 +15,8 @@ import { planData, type PlanData } from './planData';
 import { PlanItemCard } from './PlanItemCard';
 import { ReplanDiff } from './ReplanDiff';
 import { FlatCode } from '../society/FlatCode';
+import { HomeView3D } from './HomeView3D';
+import { KpiTiles } from './KpiTiles';
 import { homeKey, snapshotOf } from './replanSnapshot';
 import { TulaMeter } from './TulaMeter';
 import { usePlan } from './usePlan';
@@ -28,11 +30,11 @@ const WhatIf = dynamic(() => import('./WhatIf'), { ssr: false });
 function Message({ lang, message }: { lang: Lang; message: MessageKey }) {
   return (
     <div className="flex flex-col items-start gap-2">
-      <p className="text-base text-neutral-800">{t(lang, message)}</p>
+      <p className="text-base text-muted">{t(lang, message)}</p>
       {message === 'plan.noProfile' && (
         <Link
           href="/setup"
-          className="min-h-11 rounded-lg bg-ink px-4 py-2 text-base font-medium text-white"
+          className="min-h-11 rounded-lg btn-neon px-4 py-2 text-base font-medium "
         >
           {t(lang, 'nav.setup')}
         </Link>
@@ -77,11 +79,11 @@ type SectionProps = Omit<ListProps, 'plan' | 'done' | 'toggle'>;
 
 function AllActions({ lang, profile, data }: SectionProps) {
   return (
-    <details className="rounded-xl border border-neutral-300 bg-white p-4">
-      <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold text-ink">
+    <details className="rounded-xl border border-line panel p-4">
+      <summary className="min-h-11 cursor-pointer py-2 text-lg font-semibold text-fg">
         {t(lang, 'plan.allActions')}
       </summary>
-      <p className="mb-3 text-base text-neutral-700">{t(lang, 'plan.intro')}</p>
+      <p className="mb-3 text-base text-muted">{t(lang, 'plan.intro')}</p>
       <ol className="flex flex-col gap-3">
         {data.ranked.map((r) => (
           <ActionCard key={r.action.id} lang={lang} ranked={r} members={profile.members} />
@@ -105,14 +107,14 @@ function TodayPlan({ lang, profile, data }: SectionProps) {
   const totals = todayTotals(planSteps(plan, data), done);
   return (
     <>
-      <p className="text-base text-neutral-700">{t(lang, 'plan.todayIntro')}</p>
+      <p className="text-base text-muted">{t(lang, 'plan.todayIntro')}</p>
       {aiUnavailable && (
-        <p role="status" className="text-sm text-neutral-700">
+        <p role="status" className="text-sm text-muted">
           {t(lang, 'plan.aiUnavailable')}
         </p>
       )}
       {writing && (
-        <p role="status" className="text-sm text-neutral-700">
+        <p role="status" className="text-sm text-muted">
           {t(lang, 'plan.writing')}
         </p>
       )}
@@ -133,10 +135,11 @@ interface ExtrasProps {
   data: PlanData;
 }
 
-/** Your home's air (FR-15, FR-18) and what-if (FR-8), reusing the plan's simulations. */
+/** The 3D home, your home's air (FR-15, FR-18) and what-if (FR-8), reusing the plan's work. */
 function Extras({ lang, profile, forecast, nowIso, data }: ExtrasProps) {
   return (
     <>
+      <HomeView3D lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
       <HomeAir lang={lang} profile={profile} forecast={forecast} nowIso={nowIso} />
       <WhatIf
         lang={lang}
@@ -149,6 +152,21 @@ function Extras({ lang, profile, forecast, nowIso, data }: ExtrasProps) {
   );
 }
 
+function PlanHeading({ lang, hasHome }: { lang: Lang; hasHome: boolean }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="plan-heading" className="text-2xl font-bold tracking-tight text-fg">
+        {t(lang, 'plan.todayHeading')}
+      </h2>
+      {hasHome && (
+        <Link href="/setup" className="text-base font-medium text-lime underline">
+          {t(lang, 'nav.editHome')}
+        </Link>
+      )}
+    </div>
+  );
+}
+
 /** Home: purifier nudge (FR-16), today's 3–5 actions (FR-6) with why panels (FR-7), all actions. */
 export default function PlanSection({ forecast }: { forecast: Forecast | null }) {
   const lang = useLang();
@@ -158,35 +176,34 @@ export default function PlanSection({ forecast }: { forecast: Forecast | null })
     () => planData(profile, forecast, nowIso, lang),
     [profile, forecast, nowIso, lang],
   );
+  const ready = result.ok && profile && forecast;
   return (
-    <section aria-labelledby="plan-heading" className="flex flex-col gap-4">
-      {profile && <NudgeBanner lang={lang} profile={profile} />}
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="plan-heading" className="text-2xl font-bold text-ink">
-          {t(lang, 'plan.todayHeading')}
-        </h2>
-        {profile && (
-          <Link href="/setup" className="text-base font-medium text-ink underline">
-            {t(lang, 'nav.editHome')}
-          </Link>
+    <section aria-labelledby="plan-heading" className="flex flex-col gap-6">
+      {ready && <KpiTiles lang={lang} forecast={forecast} nowIso={nowIso} />}
+      <div className="grid items-start gap-6 lg:grid-cols-12">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
+          {profile && <NudgeBanner lang={lang} profile={profile} />}
+          <PlanHeading lang={lang} hasHome={profile !== null} />
+          <div aria-live="polite" className="flex flex-col gap-4">
+            {result.ok && profile ? (
+              <TodayPlan lang={lang} profile={profile} data={result.data} />
+            ) : (
+              <Message lang={lang} message={result.ok ? 'plan.none' : result.message} />
+            )}
+          </div>
+        </div>
+        {ready && (
+          <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:col-span-5">
+            <Extras
+              lang={lang}
+              profile={profile}
+              forecast={forecast}
+              nowIso={nowIso}
+              data={result.data}
+            />
+          </div>
         )}
       </div>
-      <div aria-live="polite" className="flex flex-col gap-3">
-        {result.ok && profile ? (
-          <TodayPlan lang={lang} profile={profile} data={result.data} />
-        ) : (
-          <Message lang={lang} message={result.ok ? 'plan.none' : result.message} />
-        )}
-      </div>
-      {result.ok && profile && forecast && (
-        <Extras
-          lang={lang}
-          profile={profile}
-          forecast={forecast}
-          nowIso={nowIso}
-          data={result.data}
-        />
-      )}
     </section>
   );
 }

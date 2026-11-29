@@ -32,7 +32,7 @@ function ShareActions({ lang, text }: { lang: Lang; text: string }) {
         href={whatsappLink(text)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${BUTTON} border-2 border-ink bg-lime text-ink`}
+        className={`${BUTTON} btn-neon`}
       >
         {t(lang, 'share.whatsapp')}
       </a>
@@ -45,25 +45,22 @@ function ShareActions({ lang, text }: { lang: Lang; text: string }) {
 export default function ShareOutlook({ lang, forecast }: { lang: Lang; forecast: Forecast }) {
   const text = useShareText(lang, forecast);
   return (
-    <section
-      aria-labelledby="share-heading"
-      className="flex flex-col gap-3 rounded-3xl border-2 border-ink bg-violet p-4"
-    >
-      <h2 id="share-heading" className="text-xl font-bold text-ink">
+    <section aria-labelledby="share-heading" className="flex flex-col gap-3 panel glow-violet p-5">
+      <h2 id="share-heading" className="text-xl font-bold text-fg">
         {t(lang, 'share.heading')}
       </h2>
       {text === null ? (
-        <p className="text-base text-ink">{t(lang, 'share.unavailable')}</p>
+        <p className="text-base text-fg">{t(lang, 'share.unavailable')}</p>
       ) : (
         <>
-          <p className="text-base text-ink">{t(lang, 'share.intro')}</p>
-          <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+          <p className="text-base text-fg">{t(lang, 'share.intro')}</p>
+          <label className="flex flex-col gap-1 text-sm font-medium text-fg">
             {t(lang, 'share.preview')}
             <textarea
               readOnly
               value={text}
               rows={10}
-              className="w-full rounded-lg border border-neutral-500 bg-surface p-3 text-base font-normal text-ink"
+              className="w-full rounded-lg border border-line-strong bg-panel-2 p-3 text-base font-normal text-fg"
             />
           </label>
           <ShareActions lang={lang} text={text} />

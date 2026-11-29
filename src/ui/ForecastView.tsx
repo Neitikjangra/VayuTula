@@ -21,7 +21,7 @@ function StaleNotice({ lang, notice, ageMinutes }: Pick<Props, 'lang' | 'notice'
   if (notice === 'none') return null;
   const key = notice === 'staleServer' ? 'forecast.staleServer' : 'forecast.staleLocal';
   return (
-    <p className="rounded-lg border-2 border-orange bg-orange-soft p-3 text-base text-ink">
+    <p className="rounded-lg border-2 border-orange bg-orange-soft p-3 text-base text-fg">
       {format(lang, key, { minutes: formatNumber(ageMinutes, lang) })}
     </p>
   );
@@ -31,12 +31,12 @@ function StaleNotice({ lang, notice, ageMinutes }: Pick<Props, 'lang' | 'notice'
 export function ForecastView({ lang, place, forecast, notice, ageMinutes }: Props) {
   return (
     <article className="flex flex-col gap-4">
-      <h3 className="text-xl font-semibold text-ink">
+      <h3 className="text-xl font-semibold text-fg">
         {format(lang, 'forecast.for', { place: placeLabel(place, lang) })}
       </h3>
       <StaleNotice lang={lang} notice={notice} ageMinutes={ageMinutes} />
       <ForecastDays forecast={forecast} lang={lang} />
-      <footer className="flex flex-col gap-1 text-sm text-neutral-700">
+      <footer className="flex flex-col gap-1 text-sm text-muted">
         <p>{format(lang, 'forecast.source', { source: forecast.source })}</p>
         <p>
           {format(lang, 'forecast.fetchedAt', {
@@ -46,7 +46,7 @@ export function ForecastView({ lang, place, forecast, notice, ageMinutes }: Prop
         <p>
           <a
             href={ATTRIBUTION_URL}
-            className="text-ink underline"
+            className="text-fg underline"
             rel="noopener noreferrer"
             target="_blank"
           >

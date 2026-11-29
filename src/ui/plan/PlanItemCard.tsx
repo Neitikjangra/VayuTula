@@ -38,9 +38,9 @@ function Reason({
   candidate: PlanCandidate;
 }) {
   return (
-    <p className="flex flex-col gap-1 text-base text-ink">
+    <p className="flex flex-col gap-1 text-base text-fg">
       {whyText && (
-        <span className="self-start rounded-full border border-neutral-500 px-2 text-xs text-neutral-800">
+        <span className="self-start rounded-full border border-line-strong px-2 text-xs text-muted">
           {t(lang, 'plan.aiWritten')}
         </span>
       )}
@@ -50,7 +50,10 @@ function Reason({
 }
 
 const OUTLINE_BUTTON =
-  'min-h-11 self-start rounded-lg border border-ink px-4 py-2 text-base font-medium text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep';
+  'min-h-11 self-start rounded-lg border border-line-strong px-4 py-2 text-base font-medium text-fg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
+
+const DONE_BUTTON =
+  'min-h-11 self-start rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 
 /** "Mark as done" / "Done": ticks the step for today's Tula meter (aria-pressed). */
 function DoneToggle({ lang, done, onToggle }: { lang: Lang; done: boolean; onToggle: () => void }) {
@@ -59,7 +62,7 @@ function DoneToggle({ lang, done, onToggle }: { lang: Lang; done: boolean; onTog
       type="button"
       aria-pressed={done}
       onClick={onToggle}
-      className={done ? `${OUTLINE_BUTTON} border-ink bg-lime text-ink` : OUTLINE_BUTTON}
+      className={done ? `${DONE_BUTTON} btn-neon` : OUTLINE_BUTTON}
     >
       {t(lang, done ? 'plan.isDone' : 'plan.markDone')}
     </button>
@@ -102,12 +105,10 @@ function WhyToggle(props: Omit<Props, 'whyText' | 'members' | 'done' | 'onToggle
 export function PlanItemCard(props: Props) {
   const { lang, ranked, candidate, whyText, members, done, onToggle } = props;
   return (
-    <li
-      className={`flex flex-col gap-3 rounded-xl bg-white p-4 ${done ? 'border-2 border-ink' : 'border border-neutral-300'}`}
-    >
-      <h3 className="text-lg font-semibold text-ink">{actionTitle(lang, candidate.actionId)}</h3>
+    <li className={`panel flex flex-col gap-3 p-5 ${done ? 'glow-lime' : ''}`}>
+      <h3 className="text-lg font-semibold text-fg">{actionTitle(lang, candidate.actionId)}</h3>
       <Badges lang={lang} ranked={ranked} />
-      <p className="text-base font-medium text-ink">{windowText(lang, candidate)}</p>
+      <p className="text-base font-medium text-fg">{windowText(lang, candidate)}</p>
       <Reason lang={lang} whyText={whyText} candidate={candidate} />
       <TulaScale lang={lang} tula={displayTula(ranked.tula)} members={members} />
       <div className="flex flex-wrap gap-2">

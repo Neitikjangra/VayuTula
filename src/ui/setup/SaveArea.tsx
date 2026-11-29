@@ -3,7 +3,7 @@
 import { t, type Lang } from '@/i18n';
 
 const SAVE_BUTTON =
-  'min-h-12 rounded-lg bg-ink px-5 py-3 text-lg font-semibold text-white hover:bg-neutral-800 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep';
+  'min-h-12 rounded-lg btn-neon px-5 py-3 text-lg font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 
 interface Props {
   lang: Lang;
@@ -16,7 +16,7 @@ interface Props {
 export function SaveArea({ lang, invalid, onSave }: Props) {
   return (
     <div className="flex flex-col gap-2">
-      <p role="alert" className="min-h-6 text-base font-medium text-red-900">
+      <p role="alert" className="min-h-6 text-base font-medium text-red-300">
         {invalid ? t(lang, 'setup.invalid') : ''}
       </p>
       <button type={onSave ? 'button' : 'submit'} onClick={onSave} className={SAVE_BUTTON}>

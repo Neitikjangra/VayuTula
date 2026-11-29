@@ -3,8 +3,8 @@
 import { useId, type ReactNode } from 'react';
 
 const INPUT =
-  'min-h-11 w-full rounded-lg border border-neutral-500 bg-white px-3 text-base text-ink';
-const LABEL = 'text-sm font-medium text-ink';
+  'min-h-11 w-full rounded-lg border border-line-strong bg-panel-2 px-3 text-base text-fg';
+const LABEL = 'text-sm font-medium text-fg';
 
 export interface Option<T extends string | number> {
   value: T;
@@ -123,9 +123,9 @@ export function CheckboxField({ label, checked, onChange }: CheckProps) {
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-5 w-5 shrink-0 accent-ink"
+        className="h-5 w-5 shrink-0 accent-lime"
       />
-      <label htmlFor={id} className="text-base text-ink">
+      <label htmlFor={id} className="text-base text-fg">
         {label}
       </label>
     </div>
@@ -135,8 +135,8 @@ export function CheckboxField({ label, checked, onChange }: CheckProps) {
 /** A titled group of fields. */
 export function FieldGroup({ legend, children }: { legend: string; children: ReactNode }) {
   return (
-    <fieldset className="flex flex-col gap-3 rounded-xl border border-neutral-300 bg-white p-4">
-      <legend className="px-1 text-lg font-semibold text-ink">{legend}</legend>
+    <fieldset className="flex flex-col gap-3 rounded-xl border border-line panel p-4">
+      <legend className="px-1 text-lg font-semibold text-fg">{legend}</legend>
       {children}
     </fieldset>
   );
@@ -151,4 +151,4 @@ export function hourOptions(): Option<number>[] {
 }
 
 export const SECONDARY_BUTTON =
-  'min-h-11 rounded-lg border border-ink px-4 py-2 text-base font-medium text-ink hover:bg-lime-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep';
+  'min-h-11 rounded-lg border border-line-strong px-4 py-2 text-base font-medium text-fg hover:bg-panel-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';

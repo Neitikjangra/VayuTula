@@ -21,8 +21,11 @@ export function HomeIntro() {
   const lang = useLang();
   const [forecast, setForecast] = useState<Forecast | null>(null);
   return (
-    <main id="main" className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-4 py-8">
-      <header className="flex flex-col gap-4 rounded-3xl bg-ink p-5 text-white">
+    <main
+      id="main"
+      className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-10"
+    >
+      <header className="flex flex-col gap-4 panel glow-lime p-6 text-fg">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1>
             <BrandLogo lang={lang} decorative />
@@ -30,13 +33,23 @@ export function HomeIntro() {
           </h1>
           <LanguageToggle />
         </div>
-        <p className="text-3xl leading-tight font-bold text-white">{t(lang, 'app.tagline')}</p>
-        <p className="text-base leading-relaxed text-neutral-300">{t(lang, 'home.promise')}</p>
+        <p className="max-w-3xl text-3xl leading-tight font-bold tracking-tight text-fg sm:text-4xl lg:text-5xl">
+          {t(lang, 'app.tagline')}
+        </p>
+        <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          {t(lang, 'home.promise')}
+        </p>
       </header>
       <SampleHomes lang={lang} />
       <PlanSectionClient forecast={forecast} />
-      <ForecastPanel onForecast={setForecast} />
-      {forecast && <ShareOutlook lang={lang} forecast={forecast} />}
+      <div className="grid items-start gap-6 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-7">
+          <ForecastPanel onForecast={setForecast} />
+        </div>
+        <div className="min-w-0 lg:col-span-5">
+          {forecast && <ShareOutlook lang={lang} forecast={forecast} />}
+        </div>
+      </div>
       <SiteFooter lang={lang} />
     </main>
   );

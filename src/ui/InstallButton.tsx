@@ -44,7 +44,7 @@ export function InstallButton({ lang }: { lang: Lang }) {
   const { state, install } = useInstall();
   if (state === 'installed')
     return (
-      <p role="status" className="text-sm text-neutral-800">
+      <p role="status" className="text-sm text-muted">
         {t(lang, 'install.done')}
       </p>
     );
@@ -53,7 +53,7 @@ export function InstallButton({ lang }: { lang: Lang }) {
     <button
       type="button"
       onClick={() => void install()}
-      className="min-h-11 self-start rounded-lg border border-ink px-4 py-2 text-base font-medium text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep"
+      className="min-h-11 self-start rounded-lg border border-line-strong px-4 py-2 text-base font-medium text-fg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime"
     >
       {t(lang, 'install.button')}
     </button>

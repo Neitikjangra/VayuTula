@@ -442,5 +442,20 @@
   "sample.kidsRoom": "Kids room",
   "sample.grandparentRoom": "Grandparent's room",
   "sample.livingRoom": "Living room",
-  "action.skip-coil-tonight": "Skip the coil in the bedroom tonight. Use a bed net if you have one."
+  "action.skip-coil-tonight": "Skip the coil in the bedroom tonight. Use a bed net if you have one.",
+  "kpi.label": "Air at a glance",
+  "kpi.now": "Outdoor PM2.5 now",
+  "kpi.mean": "Next 24 h average",
+  "kpi.peak": "Peak in the next 24 h",
+  "kpi.peakAt": "at {hour}",
+  "kpi.who": "× the WHO 24-hour guideline of {value} µg/m³ (next 24 h average)",
+  "band.good": "Within the WHO guideline",
+  "band.moderate": "Up to 3× the guideline",
+  "band.high": "Up to 5× the guideline",
+  "band.veryHigh": "Over 5× the guideline",
+  "home3d.heading": "Your home in 3D",
+  "home3d.room": "{room}: {value} µg/m³, {band}",
+  "home3d.note": "Each room's estimated PM2.5 over the next 24 h with today's habits. Taller and warmer blocks mean more PM2.5.",
+  "kpi.unit": "µg/m³",
+  "kpi.times": "{value}×"
 }

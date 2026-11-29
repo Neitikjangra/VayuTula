@@ -75,7 +75,7 @@ export function ProfileSummary({ lang, draft, answered, roomsKnown, peopleKnown,
   ];
   return (
     <FieldGroup legend={t(lang, 'summary.heading')}>
-      <ul aria-live="polite" className="flex flex-col gap-1 text-base text-ink">
+      <ul aria-live="polite" className="flex flex-col gap-1 text-base text-fg">
         {lines.length === 0 ? (
           <li>{t(lang, 'summary.empty')}</li>
         ) : (

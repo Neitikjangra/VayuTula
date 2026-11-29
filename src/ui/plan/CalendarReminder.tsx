@@ -46,7 +46,7 @@ export function CalendarReminder({ lang, profile }: { lang: Lang; profile: Profi
           onClick={() =>
             saveFile(`vayutula-purifier-${slot.roomId}.ics`, slotReminder(lang, slot, new Date()))
           }
-          className="min-h-11 self-start rounded-lg border border-ink px-4 py-2 text-base font-medium text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep"
+          className="min-h-11 self-start rounded-lg border border-line-strong px-4 py-2 text-base font-medium text-fg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime"
         >
           {format(lang, 'calendar.add', { room: slot.roomName })}
         </button>

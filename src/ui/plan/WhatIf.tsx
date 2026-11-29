@@ -13,7 +13,7 @@ import { useWhatIf, type WhatIfAnswer } from './useWhatIf';
 import { choicesFor, toOption } from './whatifClient';
 
 const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep';
+  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 const MAX_SUGGESTIONS = 4;
 const CONSULT = healthStatements.find((s) => s.id === 'consult-doctor');
 
@@ -41,7 +41,7 @@ function Suggestions({
           key={c.action.id}
           type="button"
           onClick={() => onPick(c.action.id)}
-          className={`${BUTTON} border border-ink text-left text-ink`}
+          className={`${BUTTON} border border-line-strong text-left text-fg`}
         >
           {format(lang, 'whatif.chip', { title: actionTitle(lang, c.action.id) })}
         </button>
@@ -63,18 +63,18 @@ function Answer({ lang, answer, choice, members }: AnswerProps) {
   return (
     <div
       aria-live="polite"
-      className="flex flex-col gap-2 rounded-lg border border-neutral-300 bg-surface p-3"
+      className="flex flex-col gap-2 rounded-lg border border-line bg-panel-2 p-3"
     >
-      <h4 className="text-base font-semibold text-ink">{actionTitle(lang, choice.action.id)}</h4>
+      <h4 className="text-base font-semibold text-fg">{actionTitle(lang, choice.action.id)}</h4>
       {answer.text && (
-        <span className="self-start rounded-full border border-neutral-500 px-2 text-xs text-neutral-800">
+        <span className="self-start rounded-full border border-line-strong px-2 text-xs text-muted">
           {t(lang, 'plan.aiWritten')}
         </span>
       )}
-      <p className="text-base text-ink">{answer.text ?? t(lang, 'whatif.engineAnswer')}</p>
+      <p className="text-base text-fg">{answer.text ?? t(lang, 'whatif.engineAnswer')}</p>
       <TulaScale lang={lang} tula={displayTula(choice.tula)} members={members} />
       {price > 0 && (
-        <p className="text-sm text-neutral-800">
+        <p className="text-sm text-muted">
           {format(lang, 'whatif.price', { value: formatNumber(price, lang) })}
         </p>
       )}
@@ -91,7 +91,7 @@ function Status({ lang, answer }: { lang: Lang; answer: WhatIfAnswer }) {
   } as const;
   if (!(answer.kind in key)) return null;
   return (
-    <p role="status" className="text-base text-neutral-800">
+    <p role="status" className="text-base text-muted">
       {t(lang, key[answer.kind as keyof typeof key])}
     </p>
   );
@@ -114,7 +114,7 @@ function QuestionForm({
   };
   return (
     <form onSubmit={submit} className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-sm font-medium text-fg">
         {t(lang, 'whatif.label')}
       </label>
       <input
@@ -125,12 +125,12 @@ function QuestionForm({
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={t(lang, 'whatif.placeholder')}
-        className="min-h-11 w-full rounded-lg border border-neutral-500 bg-white px-3 text-base text-ink"
+        className="min-h-11 w-full rounded-lg border border-line-strong bg-panel-2 px-3 text-base text-fg"
       />
       <button
         type="submit"
         disabled={busy}
-        className={`${BUTTON} self-end bg-ink text-white disabled:opacity-60`}
+        className={`${BUTTON} self-end btn-neon disabled:opacity-60`}
       >
         {t(lang, busy ? 'whatif.thinking' : 'whatif.ask')}
       </button>
@@ -160,19 +160,19 @@ export default function WhatIf({ lang, profile, forecast, nowIso, ranked }: Prop
   return (
     <section
       aria-labelledby="whatif-heading"
-      className="flex flex-col gap-3 rounded-xl border border-neutral-300 bg-white p-4"
+      className="flex flex-col gap-3 rounded-xl border border-line panel p-4"
     >
-      <h3 id="whatif-heading" className="text-lg font-semibold text-ink">
+      <h3 id="whatif-heading" className="text-lg font-semibold text-fg">
         {t(lang, 'whatif.heading')}
       </h3>
-      <p className="text-base text-neutral-800">{t(lang, 'whatif.intro')}</p>
+      <p className="text-base text-muted">{t(lang, 'whatif.intro')}</p>
       <QuestionForm lang={lang} busy={answer.kind === 'busy'} onAsk={(q) => void ask(q)} />
       <Suggestions lang={lang} list={suggestions(choices)} onPick={pick} />
       <Status lang={lang} answer={answer} />
       {symptom && CONSULT && (
         <p
           role="alert"
-          className="rounded-lg border-2 border-orange bg-orange-soft p-3 text-base text-ink"
+          className="rounded-lg border-2 border-orange bg-orange-soft p-3 text-base text-fg"
         >
           {lang === 'hi' ? CONSULT.hi : CONSULT.en}
         </p>

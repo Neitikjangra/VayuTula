@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { t, type Lang, type MessageKey } from '@/i18n';
 
 export const SHARE_BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep';
+  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 
 type Copy = 'idle' | 'copied' | 'failed';
 
@@ -26,10 +26,14 @@ export function CopyButton({
       .catch(() => setState('failed'));
   return (
     <>
-      <button type="button" onClick={copy} className={`${SHARE_BUTTON} border border-ink text-ink`}>
+      <button
+        type="button"
+        onClick={copy}
+        className={`${SHARE_BUTTON} border border-line-strong text-fg`}
+      >
         {t(lang, label)}
       </button>
-      <p role="status" className="w-full text-sm text-neutral-800">
+      <p role="status" className="w-full text-sm text-muted">
         {state === 'idle' ? '' : t(lang, state === 'copied' ? 'share.copied' : 'share.copyFailed')}
       </p>
     </>

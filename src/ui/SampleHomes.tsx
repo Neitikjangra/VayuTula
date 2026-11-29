@@ -8,7 +8,7 @@ import { loadProfile, saveProfile } from './profileStorage';
 import { SAMPLE_IDS, SAMPLE_KEY, SAMPLE_PLACES, sampleProfile, type SampleId } from './samples';
 
 const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep';
+  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 
 function currentSample(): SampleId | null {
   try {
@@ -43,14 +43,18 @@ function Confirm({ lang, onYes, onNo }: { lang: Lang; onYes: () => void; onNo: (
       aria-labelledby="sample-confirm"
       className="flex flex-col gap-2 rounded-xl border-2 border-orange bg-orange-soft p-3"
     >
-      <p id="sample-confirm" className="text-base text-ink">
+      <p id="sample-confirm" className="text-base text-fg">
         {t(lang, 'sample.confirm')}
       </p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={onYes} className={`${BUTTON} bg-ink text-white`}>
+        <button type="button" onClick={onYes} className={`${BUTTON} btn-neon `}>
           {t(lang, 'sample.replace')}
         </button>
-        <button type="button" onClick={onNo} className={`${BUTTON} border border-ink text-ink`}>
+        <button
+          type="button"
+          onClick={onNo}
+          className={`${BUTTON} border border-line-strong text-fg`}
+        >
           {t(lang, 'sample.keep')}
         </button>
       </div>
@@ -61,8 +65,8 @@ function Confirm({ lang, onYes, onNo }: { lang: Lang; onYes: () => void; onNo: (
 /** Labels the saved home as a sample, with a way to set up one's own. */
 function ActiveSample({ lang, id }: { lang: Lang; id: SampleId }) {
   return (
-    <p className="flex flex-wrap items-center gap-2 text-base text-ink">
-      <span className="rounded-full border border-ink bg-lime px-2 py-0.5 text-sm font-medium">
+    <p className="flex flex-wrap items-center gap-2 text-base text-fg">
+      <span className="rounded-full border border-lime bg-lime px-2 py-0.5 text-sm font-medium text-ink">
         {t(lang, 'sample.badge')}
       </span>
       <span>{t(lang, `sample.name.${id}`)}</span>
@@ -85,9 +89,9 @@ export default function SampleHomes({ lang, reload }: { lang: Lang; reload?: () 
   return (
     <section
       aria-labelledby="samples-heading"
-      className="flex flex-col gap-3 rounded-2xl border border-neutral-300 bg-white p-4"
+      className="flex flex-col gap-3 rounded-2xl border border-line panel p-4"
     >
-      <h2 id="samples-heading" className="text-lg font-semibold text-ink">
+      <h2 id="samples-heading" className="text-lg font-semibold text-fg">
         {t(lang, 'sample.heading')}
       </h2>
       {active && <ActiveSample lang={lang} id={active} />}
@@ -97,7 +101,7 @@ export default function SampleHomes({ lang, reload }: { lang: Lang; reload?: () 
             key={id}
             type="button"
             onClick={() => choose(id)}
-            className={`${BUTTON} border-2 border-ink text-left text-ink ${active === id ? 'bg-lime' : 'bg-white'}`}
+            className={`${BUTTON} text-left ${active === id ? 'btn-neon' : 'btn-ghost'}`}
           >
             <span className="block font-semibold">{t(lang, `sample.name.${id}`)}</span>
             <span className="block text-sm font-normal">{t(lang, `sample.detail.${id}`)}</span>

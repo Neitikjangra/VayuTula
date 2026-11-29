@@ -19,15 +19,15 @@ function SetupHeader({ lang }: { lang: Lang }) {
   return (
     <>
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 text-base font-medium text-ink underline">
+        <Link href="/" className="flex items-center gap-3 text-base font-medium text-fg underline">
           <BrandLogo lang={lang} size="sm" />
           {t(lang, 'nav.back')}
         </Link>
         <LanguageToggle />
       </header>
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold text-ink">{t(lang, 'setup.title')}</h1>
-        <p className="text-base text-neutral-700">{t(lang, 'setup.intro')}</p>
+        <h1 className="text-3xl font-bold text-fg">{t(lang, 'setup.title')}</h1>
+        <p className="text-base text-muted">{t(lang, 'setup.intro')}</p>
       </div>
     </>
   );
@@ -43,10 +43,7 @@ function ModeToggle({ lang, mode, onToggle }: { lang: Lang; mode: Mode; onToggle
 
 function FallbackNotice({ lang }: { lang: Lang }) {
   return (
-    <p
-      role="status"
-      className="rounded-lg border border-neutral-500 bg-white p-3 text-base text-ink"
-    >
+    <p role="status" className="rounded-lg border border-line-strong panel p-3 text-base text-fg">
       {t(lang, 'setup.fallback')}
     </p>
   );

@@ -14,7 +14,7 @@ interface Props {
 }
 
 const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep';
+  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime';
 
 /** A friendly full page for "not found" and "something went wrong", in the chosen language. */
 export function StatusPage({ heading, body, onRetry }: Props) {
@@ -25,17 +25,17 @@ export function StatusPage({ heading, body, onRetry }: Props) {
         <BrandLogo lang={lang} size="sm" />
         <LanguageToggle />
       </header>
-      <h1 className="text-3xl font-bold text-ink">{t(lang, heading)}</h1>
-      <p className="text-lg text-neutral-800">{t(lang, body)}</p>
+      <h1 className="text-3xl font-bold text-fg">{t(lang, heading)}</h1>
+      <p className="text-lg text-muted">{t(lang, body)}</p>
       <div className="flex flex-wrap gap-3">
         {onRetry && (
-          <button type="button" onClick={onRetry} className={`${BUTTON} bg-ink text-white`}>
+          <button type="button" onClick={onRetry} className={`${BUTTON} btn-neon `}>
             {t(lang, 'status.retry')}
           </button>
         )}
         <Link
           href="/"
-          className={`${BUTTON} ${onRetry ? 'border border-ink text-ink' : 'bg-ink text-white'}`}
+          className={`${BUTTON} ${onRetry ? 'border border-line-strong text-fg' : 'btn-neon '}`}
         >
           {t(lang, 'nav.back')}
         </Link>

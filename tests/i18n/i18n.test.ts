@@ -28,6 +28,9 @@ describe('i18n catalogues', () => {
       'summary.room',
       'why.valueOnly',
       'why.purifierValue',
+      'kpi.unit',
+      'kpi.times',
+      'home3d.room',
     ]);
     const translated = Object.entries(hi).filter(([key]) => !languageNeutral.has(key));
     for (const [, value] of translated) {

@@ -19,17 +19,17 @@ function StatusLine({
   onRetry: () => void;
 }) {
   if (state.status === 'idle')
-    return <p className="text-base text-neutral-700">{t(lang, 'forecast.empty')}</p>;
+    return <p className="text-base text-muted">{t(lang, 'forecast.empty')}</p>;
   if (state.status === 'loading')
-    return <p className="text-base text-neutral-700">{t(lang, 'forecast.loading')}</p>;
+    return <p className="text-base text-muted">{t(lang, 'forecast.loading')}</p>;
   if (state.status !== 'error') return null;
   return (
-    <div className="flex flex-col items-start gap-2 rounded-lg border border-red-700 bg-red-50 p-3">
-      <p className="text-base text-red-950">{t(lang, 'forecast.failed')}</p>
+    <div className="flex flex-col items-start gap-2 rounded-lg border border-red-400 bg-red-950/40 p-3">
+      <p className="text-base text-red-200">{t(lang, 'forecast.failed')}</p>
       <button
         type="button"
         onClick={onRetry}
-        className="min-h-11 rounded-lg bg-red-900 px-4 py-2 text-base font-medium text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet-deep"
+        className="min-h-11 rounded-lg bg-red-700 px-4 py-2 text-base font-medium text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lime"
       >
         {t(lang, 'forecast.retry')}
       </button>
@@ -62,7 +62,7 @@ export function ForecastPanel({
 
   return (
     <section aria-labelledby="forecast-heading" className="flex flex-col gap-4">
-      <h2 id="forecast-heading" className="text-2xl font-bold text-ink">
+      <h2 id="forecast-heading" className="text-2xl font-bold text-fg">
         {t(lang, 'forecast.heading')}
       </h2>
       <LocationSearch onSelect={(place) => void load(place)} />
