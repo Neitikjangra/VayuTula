@@ -106,7 +106,42 @@ Prompts are versioned constants (`intake-v3`, `plan-v3`, `whatif-v2`) with worke
 12. **Install as an app:** a web app manifest and icons let the browser install VayuTula on the home screen; an install button appears where the browser offers it.
 13. **Delete my data** clears everything VayuTula stored on the device. There are no accounts and no database. The footer repeats, word for word from the health library, that this is not medical advice and to see a doctor for symptoms, and says what leaves the device. Unknown pages and errors show a friendly page in the chosen language.
 
-Screenshots of each step are added with the final polish (R7).
+Screenshots from the production build at phone width (390 px), with the "Budget 1BHK, Noida" sample home, live forecast and no mocks (`scripts/screenshots.mjs`):
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/plan-with-meter.png" alt="Today's plan for the sample home, with Today's balance after one step is ticked" width="240"></td>
+    <td><img src="docs/screenshots/why-panel.png" alt="The why panel: inputs, method, every value with its source or Provisional" width="240"></td>
+    <td><img src="docs/screenshots/what-if.png" alt="A what-if answer: adding a bedroom purifier, with its Tula scale and one-off price" width="240"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/hindi-plan.png" alt="Today's plan in Hindi, with the why panel open" width="240"></td>
+    <td><img src="docs/screenshots/society-pack.png" alt="The society pack combining three flats into one WhatsApp message" width="240"></td>
+    <td></td>
+  </tr>
+</table>
+
+### What only VayuTula does
+
+We checked the store listings and official pages of IQAir AirVisual, Sameer (CPCB), SAFAR-Air (IITM Pune) and Airveda on 2026-11-29. Each point below was not found in the competing apps we reviewed; this was a check of what those pages describe, not of every screen inside the apps.
+
+| # | What it does | File | Test |
+| --- | --- | --- | --- |
+| 1 | Weighs every step on three pans at once: what each family member breathes in, what the home emits, and ₹ | `src/engine/tula.ts`, `src/ui/plan/TulaScale.tsx` | `tests/engine/tula.test.ts` |
+| 2 | Estimates hourly indoor PM2.5 room by room from the outdoor forecast, with no indoor monitor | `src/engine/indoor.ts` | `tests/engine/indoor.test.ts` |
+| 3 | Builds a daily plan ranked free-first, with time windows taken from the forecast | `src/engine/rank.ts`, `src/engine/plan.ts` | `tests/engine/rank.test.ts`, `tests/engine/plan.test.ts` |
+| 4 | Uses AI that never calculates: every number and its direction (more or less) in AI text is checked against the engine | `src/ai/validators.ts`, `src/ai/direction.ts` | `tests/ai/direction.test.ts`, `tests/ai/plan.test.ts` |
+| 5 | Sets up a home from a conversation in Hindi or English | `src/ai/intake.ts` | `tests/ai/intake.test.ts`, `tests/e2e/intake.spec.ts` |
+| 6 | Answers "should we buy induction?" with that home's own simulated numbers | `src/engine/whatif.ts`, `src/ai/whatif.ts` | `tests/engine/whatif.test.ts`, `tests/ai/whatif.test.ts` |
+| 7 | Combines several flats' anonymous plan codes into one society plan and group order, with nothing stored on a server | `src/engine/society.ts`, `src/ui/society/planCode.ts` | `tests/engine/society.test.ts`, `tests/ui/planCode.test.ts` |
+
+### Known limitations
+
+- **Rate limits are in memory.** Each server instance keeps its own counts; production with several instances needs a shared store such as Redis.
+- **Free-tier data is for non-commercial use.** The Open-Meteo API and the Gemini free tier are used under free, non-commercial terms. Selling VayuTula needs paid plans or a commercial data licence. On the free Gemini tier, replies can be slow or fail at busy times; the plan then shows built-in reasons after at most 8 s.
+- **The indoor model is not yet validated against real indoor monitors.** It is a standard single-zone estimate per room; its outputs are labelled "Estimate".
+- **18 of 214 config values are verified** from a primary source (see [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md)); the rest show "Provisional". The incense and mosquito-coil emission factors look far below published measurements and are flagged there for review.
+- **The Hindi text has not yet been reviewed by a native speaker.**
 
 ## 5. Assumptions
 

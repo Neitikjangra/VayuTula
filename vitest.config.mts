@@ -12,6 +12,9 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // UI tests render the whole plan, which runs the engine many times; under coverage
+    // instrumentation on a busy machine one can pass 5 s (each takes about 0.2 s alone).
+    testTimeout: 15_000,
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['tests/setup.ts'],
     exclude: ['tests/e2e/**', 'node_modules/**'],
