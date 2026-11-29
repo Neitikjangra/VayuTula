@@ -29,6 +29,7 @@ Every clause of the Challenge 6 brief maps to a feature, the code that implement
 | Indoor air quality hacks | Smart-plug schedule (FR-20): brand-neutral ON/OFF times for any purifier on any smart plug, with daily hours and monthly ₹ from the engine; answers the Dhaka finding that free purifiers sat unused | `src/engine/plugSchedule.ts`, `src/ui/plan/PlugSchedule.tsx` | `tests/engine/plugSchedule.test.ts`, `tests/ui/StuffyPlug.test.tsx` |
 | Sustainable alternatives | Induction, LPG instead of biomass, vaporiser instead of coils, metro or bus instead of the car | `src/config/actions.json`, `src/engine/scenario.ts` | `tests/engine/tula.test.ts` (LPG → induction golden case) |
 | Tailored to location | Replan diff (FR-9): after a forecast change (new hour or new city), "What changed since your last plan" lists only new, dropped and re-timed steps and the outdoor change; rule-based, so every line is exact | `src/engine/replan.ts`, `src/ui/plan/useReplan.ts`, `src/ui/plan/ReplanDiff.tsx` | `tests/engine/replan.test.ts`, `tests/ui/ReplanDiff.test.tsx` |
+| Tailored to location | State and city picker: all 28 states and 8 union territories with 7,136 cities and towns (GeoNames, 1,000+ people), in English and Hindi; the list loads only when the menu is opened | `src/ui/RegionPicker.tsx`, `scripts/make-places.mjs`, `public/places/india.json` | `tests/ui/RegionPicker.test.tsx`, `tests/data/places.test.ts` |
 | Tailored to location | City search or browser location; 4-day hourly PM2.5 forecast with source and time (FR-2) | `src/data/openMeteo.ts`, `src/app/api/forecast/route.ts`, `src/ui/ForecastPanel.tsx` | `tests/data/openMeteo.test.ts`, `tests/api/routes.test.ts`, `tests/e2e/forecast.spec.ts` |
 | Tailored to lifestyle | Rooms, windows, purifier, cooking, smoke sources, commute and budget drive applicability, budget filter and time windows | `src/engine/applicability.ts`, `src/engine/plan.ts` | `tests/engine/rank.test.ts`, `tests/engine/plan.test.ts` |
 | Clearly explain the direct impact of choices | "Your home's air tonight" (FR-15): each bedroom's estimated level while people sleep, with and without its purifier, against the WHO 24-hour guideline; health facts word for word from the health library | `src/engine/homeAir.ts`, `src/ui/plan/HomeAir.tsx`, `src/config/health-library.json` | `tests/engine/homeAir.test.ts` (hand-worked 80 µg/m³ case), `tests/ui/HomeAir.test.tsx` |
@@ -96,7 +97,7 @@ Prompts are versioned constants (`intake-v3`, `plan-v3`, `whatif-v2`) with worke
 
 ## 4. How it works
 
-1. **Choose your city** (search or browser location). The forecast panel shows 4 days of hourly outdoor PM2.5 from Open-Meteo, with its source and fetch time. Only the location rounded to 2 decimals leaves the phone.
+1. **Choose your city** (search, pick a state and city from the list, or browser location). The forecast panel shows 4 days of hourly outdoor PM2.5 from Open-Meteo, with its source and fetch time. Only the location rounded to 2 decimals leaves the phone.
 2. **Describe your home** at `/setup`, in English or Hindi: "We are four in a 2BHK, my mother coughs at night, Philips purifier in our room…". Gemini extracts facts; code converts units, matches the purifier model and works out who is in which room when. A live summary fills in; "Use the form instead" is always one tap away, and the form opens automatically if the AI is unavailable.
 3. **Today's plan** on the home page: 3–5 steps, free first, each with a time window ("When: 22:00–07:00"), a one-line reason (labelled when AI-written) and the Tula scale: breathe in, emit out, ₹.
 4. **Why this step?** opens the inputs used (outdoor average, home, budget), the formula in plain words, every config value with its source or "Provisional", and the confidence level.
@@ -393,6 +394,10 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `actions.vaporiser-instead-of-coil.oneOffRupees` | 250 | ₹ | TODO | provisional |
 | `actions.skip-coil-tonight.oneOffRupees` | 0 | ₹ | TODO | provisional |
 <!-- assumptions:end -->
+
+### Data credits
+
+City and town list: [GeoNames](https://www.geonames.org) `cities1000`, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rebuild it with `node scripts/make-places.mjs <folder>` after downloading `cities1000.zip` (unzipped) and `admin1CodesASCII.txt` from download.geonames.org. Forecasts: [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
 
 ## 6. Setup, scripts, testing, deployment, security, accessibility
 
