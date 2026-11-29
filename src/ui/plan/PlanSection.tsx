@@ -13,6 +13,8 @@ import { ActionCard } from './ActionCard';
 import { NudgeBanner } from './NudgeBanner';
 import { planData, type PlanData } from './planData';
 import { PlanItemCard } from './PlanItemCard';
+import { ReplanDiff } from './ReplanDiff';
+import { homeKey, snapshotOf } from './replanSnapshot';
 import { TulaMeter } from './TulaMeter';
 import { usePlan } from './usePlan';
 import { useTicks } from './useTicks';
@@ -108,6 +110,7 @@ function TodayPlan({ lang, profile, data }: SectionProps) {
           {t(lang, 'plan.writing')}
         </p>
       )}
+      <ReplanDiff lang={lang} snapshot={snapshotOf(plan, data)} home={homeKey(profile)} />
       <TulaMeter lang={lang} totals={totals} members={profile.members} />
       <PlanList {...{ lang, profile, data, plan, done, toggle }} />
       <AllActions {...{ lang, profile, data }} />

@@ -202,6 +202,7 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `ranking.references.pmG` | 50 | g PM2.5 a month counted as 1 score point | TODO | provisional |
 | `ranking.references.co2Kg` | 50 | kg CO₂ a month counted as 1 score point | TODO | provisional |
 | `ranking.references.rupees` | 500 | ₹ a month counted as 1 score point | TODO | provisional |
+| `ranking.replan.thresholdUgM3` | 20 | µg/m³ change in the next-24 h outdoor PM2.5 average that is shown as a forecast change | TODO | provisional |
 | `health.whoAnnualPm25` | 5 | µg/m³ annual mean | TODO | provisional |
 | `health.who24hPm25` | 15 | µg/m³ 24-hour mean | TODO | provisional |
 | `purifiers.philips-ac1215.cadr` | 270 | m³/h | https://www.documents.philips.com/assets/20220124/30e6a94b5aa545b685fdae270109d016.pdf | verified 2026-11-29 |

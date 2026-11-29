@@ -385,5 +385,13 @@
   "whatif.engineAnswer": "Here is what this change would do for your home:",
   "whatif.price": "One-off price: ₹{value} (included in the ₹ pan, spread over 12 months).",
   "whatif.declined": "I can't answer that yet. I can answer questions about changes like these:",
-  "whatif.failed": "The AI helper didn't answer that time. You can still tap one of these:"
+  "whatif.failed": "The AI helper didn't answer that time. You can still tap one of these:",
+  "cfg.ranking.replan.thresholdUgM3": "Forecast change shown in the plan diff (µg/m³)",
+  "replan.heading": "What changed since your last plan",
+  "replan.outdoor": "Outdoor PM2.5, next 24 h average: {from} → {to} µg/m³.",
+  "replan.added": "New today: {title}",
+  "replan.removed": "No longer in today's plan: {title}",
+  "replan.moved": "New time for {title}: {from} → {to}",
+  "replan.anyTime": "any time",
+  "replan.dismiss": "Got it"
 }

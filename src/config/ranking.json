@@ -56,5 +56,13 @@
       "source": "TODO",
       "verifiedOn": null
     }
+  },
+  "replan": {
+    "thresholdUgM3": {
+      "value": 20,
+      "unit": "µg/m³ change in the next-24 h outdoor PM2.5 average that is shown as a forecast change",
+      "source": "TODO",
+      "verifiedOn": null
+    }
   }
 }

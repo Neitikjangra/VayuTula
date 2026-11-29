@@ -14,6 +14,8 @@ export interface PlanData {
   /** The /api/plan body without the profile hash (added asynchronously). */
   request: Omit<PlanRequest, 'profileHash'>;
   forecastSource: string;
+  /** Place and forecast hour, for the replan diff (FR-9): a new key means a new forecast. */
+  forecastKey: string;
 }
 
 export type PlanDataResult = { ok: true; data: PlanData } | { ok: false; message: MessageKey };
@@ -38,7 +40,8 @@ function build(profile: Profile, forecast: Forecast, nowIso: string, lang: Lang)
     outdoorMean: outdoorMean(timeline),
     candidates,
   };
-  return { ranked, candidates, request, forecastSource: forecast.source };
+  const forecastKey = `${forecast.lat.toFixed(2)},${forecast.lon.toFixed(2)}@${request.forecastHour}`;
+  return { ranked, candidates, request, forecastSource: forecast.source, forecastKey };
 }
 
 /** Ranked actions and the plan request, or the message to show instead. */
