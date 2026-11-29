@@ -5,7 +5,7 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const LIMIT_KB = 200;
-const PAGES = ['index', 'setup'];
+const PAGES = ['index', 'setup', 'society'];
 
 function firstLoadKb(page) {
   const html = readFileSync(`.next/server/app/${page}.html`, 'utf8');

@@ -7,38 +7,11 @@ import { tomorrowOutlook } from '@/engine/outlook';
 import { t, type Lang } from '@/i18n';
 import { loadPlace } from '../forecastStorage';
 import type { SelectedPlace } from '../selectedPlace';
+import { CopyButton, SHARE_BUTTON as BUTTON } from './CopyButton';
 import { shareMessage, whatsappLink } from './shareMessage';
 
 const WHO_24H = health.values.who24hPm25.value;
 const APP_URL = 'https://vayutula.vercel.app';
-const BUTTON =
-  'min-h-11 rounded-lg px-4 py-2 text-base font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sky-800';
-
-type Copy = 'idle' | 'copied' | 'failed';
-
-function CopyButton({ lang, text }: { lang: Lang; text: string }) {
-  const [state, setState] = useState<Copy>('idle');
-  const copy = () =>
-    void navigator.clipboard
-      .writeText(text)
-      .then(() => setState('copied'))
-      .catch(() => setState('failed'));
-  return (
-    <>
-      <button
-        type="button"
-        onClick={copy}
-        className={`${BUTTON} border border-sky-900 text-sky-900`}
-      >
-        {t(lang, 'share.copy')}
-      </button>
-      <p role="status" className="w-full text-sm text-slate-800">
-        {state === 'idle' ? '' : t(lang, state === 'copied' ? 'share.copied' : 'share.copyFailed')}
-      </p>
-    </>
-  );
-}
-
 /** The message for the stored place, or null while tomorrow is not in the forecast. */
 function useShareText(lang: Lang, forecast: Forecast): string | null {
   const [nowIso] = useState(() => new Date().toISOString());

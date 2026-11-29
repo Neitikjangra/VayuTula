@@ -51,7 +51,10 @@ async function expectNoViolations(page: Page) {
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
-  const summary = results.violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.help}`);
+  // Each violation names its elements, so a failure says exactly where to look.
+  const summary = results.violations.map(
+    (v) => `${v.id}: ${v.help} @ ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`,
+  );
   expect(summary).toEqual([]);
 }
 
@@ -80,5 +83,32 @@ test('the Hindi home page has no axe violations', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'आज की योजना' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+  await expectNoViolations(page);
+});
+
+test('what-if, society pack and the combined message have no axe violations (R6)', async ({
+  page,
+}) => {
+  await seed(page);
+  await page.route('**/api/whatif', (route) =>
+    route.fulfill({ status: 503, json: { error: 'ai_unavailable', symptomNotice: false } }),
+  );
+  await page.goto('/');
+  const whatIf = page.getByRole('region', { name: 'Ask "what if"' });
+  await whatIf
+    .getByRole('button', { name: /^What if: / })
+    .first()
+    .click();
+  await expect(whatIf.getByText('Here is what this change would do for your home:')).toBeVisible();
+  await expectNoViolations(page);
+
+  await page.getByRole('link', { name: 'Open the society pack' }).click();
+  await expect(page).toHaveURL(/\/society$/);
+  await page.getByRole('button', { name: "Add my flat's code" }).click();
+  await page.getByRole('button', { name: 'Combine' }).click();
+  await expect(page.getByText('1 flat combined.')).toBeVisible();
+  await expect(page.getByLabel('Message for the society group')).toHaveValue(
+    /^Air plan from 1 flat: 2 people/,
+  );
   await expectNoViolations(page);
 });
