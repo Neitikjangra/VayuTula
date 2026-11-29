@@ -18,6 +18,12 @@ export type Validation<T> = { ok: true; value: T } | { ok: false; errors: string
 
 const MAX_QUESTION_CHARS = 200;
 const DEVANAGARI = /[ऀ-ॿ]/;
+/**
+ * A letter from another script (found live: Arabic "س" inside the Hindi "साँس"). Common letters
+ * such as the micro sign in "µg" and Greek "μ" are allowed.
+ */
+const OTHER_SCRIPT =
+  /[^\P{L}\p{Script=Latin}\p{Script=Devanagari}\p{Script=Common}\p{Script=Greek}]/u;
 
 const IntakeModelOutputSchema = z.object({
   profileDelta: IntakeFactsSchema,
@@ -81,7 +87,7 @@ function questionErrors(question: string | undefined): string[] {
 /** A usable question in the right script, else null (the built-in question is used). */
 function usableQuestion(question: string | undefined, lang: 'en' | 'hi'): string | null {
   const q = question?.trim();
-  if (!q || q.length > MAX_QUESTION_CHARS) return null;
+  if (!q || q.length > MAX_QUESTION_CHARS || OTHER_SCRIPT.test(q)) return null;
   return DEVANAGARI.test(q) === (lang === 'hi') ? q : null;
 }
 
@@ -113,6 +119,12 @@ export function validateIntakeOutput(
 }
 
 const MAX_REASON_CHARS = 200;
+/**
+ * An hour followed by a colon but no minutes ("19: से 20:", found live). The minutes of a
+ * correct time may be followed by punctuation ("21:00–07:00: …"), so a number after a colon
+ * never counts.
+ */
+const BROKEN_TIME = /(?<![:\d])\d{1,2}:(?!\d{2})/;
 
 const PlanModelOutputSchema = z.object({
   items: z.array(z.object({ actionId: z.string(), whyText: z.string() })),
@@ -146,7 +158,8 @@ function reasonErrors(i: number, text: string, c: PlanCandidate, lang: 'en' | 'h
   if (containsHealthAdvice(t))
     errors.push(`${at} must not contain medical advice, medicines or doses`);
   if (/[<>]|https?:|www\./i.test(t)) errors.push(`${at} must not contain HTML or links`);
-  if (/\d:(?!\d{2})/.test(t)) errors.push(`${at} must write times as HH:00, e.g. 22:00–07:00`);
+  if (BROKEN_TIME.test(t)) errors.push(`${at} must write times as HH:00, e.g. 22:00–07:00`);
+  if (OTHER_SCRIPT.test(t)) errors.push(`${at} must use only Latin or Devanagari letters`);
   if (DEVANAGARI.test(t) !== (lang === 'hi'))
     errors.push(`${at} must be written in ${lang === 'hi' ? 'Hindi (Devanagari)' : 'English'}`);
   const extra = unexpectedNumbers(t, allowedNumbers(c));

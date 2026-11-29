@@ -130,6 +130,36 @@ describe('validatePlanOutput() (FR-6 guardrails)', () => {
     expect(errorsFor(items).join(' ')).toMatch(/HH:00/);
   });
 
+  it.each([
+    'Run it 21:00–07:00: less PM2.5 for everyone.',
+    'Run it 21:00-07:00, doors shut.',
+    'Run it from 22:00 to 07:00.',
+  ])(
+    'accepts a correct time followed by punctuation (found live: 5 of 6 good replies rejected): %s',
+    (whyText) => {
+      const items = [{ actionId: 'run-purifier-bedroom-sleep', whyText }, ...goodItems.slice(1, 3)];
+      expect(errorsFor(items).join(' ')).not.toMatch(/HH:00/);
+    },
+  );
+
+  it('still rejects a lone hour with a colon, as in Hindi "19: से 20:"', () => {
+    const items = [
+      { actionId: 'run-purifier-bedroom-sleep', whyText: 'Run it 19: to 20: tonight.' },
+      ...goodItems.slice(1, 3),
+    ];
+    expect(errorsFor(items).join(' ')).toMatch(/HH:00/);
+  });
+
+  it('rejects letters from other scripts mixed into Hindi (found live: "साँس")', () => {
+    const hiCtx = { ...ctx, lang: 'hi' as const };
+    const items = goodItems.slice(0, 3).map((item, i) => ({
+      actionId: item.actionId,
+      whyText: i === 0 ? 'कम साँس लें।' : 'आज यह कदम उठाएँ।',
+    }));
+    const r = validatePlanOutput({ items }, hiCtx);
+    expect(r.ok ? '' : r.errors.join(' ')).toMatch(/Latin or Devanagari/);
+  });
+
   it('requires Hindi text in Devanagari when lang is hi', () => {
     const r = validatePlanOutput({ items: goodItems }, { ...ctx, lang: 'hi' });
     expect(r.ok).toBe(false);

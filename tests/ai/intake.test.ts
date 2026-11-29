@@ -213,6 +213,12 @@ describe('runIntake() with a mocked model (FR-1)', () => {
     expect(calls[0]!.deadline! - before).toBeLessThanOrEqual(AI_BUDGET_MS + 50);
   });
 
+  it('uses the built-in question when the model mixes in another script', async () => {
+    const { generate } = model({ ...englishReply, question: 'कितने कमरे हैं? گھر', lang: 'hi' });
+    const result = await runIntake(request({ lang: 'hi', message: 'हम चार लोग हैं' }), generate);
+    expect(result.ok && result.value.question).toBeNull();
+  });
+
   it('stops after 6 questions', async () => {
     const { generate } = model(englishReply);
     const result = await runIntake(request({ asked: 6 }), generate);
