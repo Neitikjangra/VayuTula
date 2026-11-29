@@ -27,8 +27,16 @@ test('home page is served with security headers and no console errors', async ({
 test('the app can be installed: manifest with icons', async ({ request }) => {
   const res = await request.get('/manifest.webmanifest');
   expect(res.ok()).toBe(true);
-  const manifest = (await res.json()) as { display: string; icons: { src: string }[] };
+  const manifest = (await res.json()) as {
+    id: string;
+    display: string;
+    icons: { src: string; sizes: string; purpose: string }[];
+  };
+  expect(manifest.id).toBe('/');
   expect(manifest.display).toBe('standalone');
+  expect(manifest.icons.map((i) => `${i.sizes} ${i.purpose}`)).toEqual(
+    expect.arrayContaining(['192x192 any', '512x512 any', '512x512 maskable']),
+  );
   for (const icon of manifest.icons) expect((await request.get(icon.src)).ok()).toBe(true);
 });
 
@@ -38,4 +46,16 @@ test('an unknown page shows a friendly 404 with a way home', async ({ page }) =>
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
   await page.getByRole('link', { name: 'Back to home' }).click();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test('an installed app on iOS opens full screen with its name', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="mobile-web-app-capable"]')).toHaveAttribute(
+    'content',
+    'yes',
+  );
+  await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute(
+    'content',
+    'VayuTula',
+  );
 });

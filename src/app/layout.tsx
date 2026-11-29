@@ -6,6 +6,8 @@ import './globals.css';
 export const metadata: Metadata = {
   title: t(DEFAULT_LANG, 'app.name'),
   description: t(DEFAULT_LANG, 'app.description'),
+  // iOS: opens the home-screen app full screen, with the app's name under the icon.
+  appleWebApp: { capable: true, title: t(DEFAULT_LANG, 'app.name'), statusBarStyle: 'default' },
 };
 
 export const viewport: Viewport = {

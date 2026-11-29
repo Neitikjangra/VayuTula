@@ -1,9 +1,9 @@
 {
   "electricityPerKwh": {
     "value": 6.5,
-    "unit": "₹/kWh (Delhi domestic, marginal slab)",
-    "source": "TODO",
-    "verifiedOn": null
+    "unit": "₹/kWh (Delhi domestic, 401–800 unit slab energy charge; PPAC and other surcharges not included)",
+    "source": "https://www.bsesdelhi.com/documents/55701/1983587124/Tariff_Schedule_2021_22.pdf",
+    "verifiedOn": "2026-11-29"
   },
   "lpgPerCylinder": {
     "value": 942,

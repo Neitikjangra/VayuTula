@@ -112,7 +112,7 @@ Screenshots of each step are added with the final polish (R7).
 
 ### Config values
 
-Eight values were checked against the publisher's own page on 2026-11-24: IOCL LPG and petrol, IGL PNG, IPCC LPG CO₂, the CEA grid factor and the Philips AC1711/61 spec. [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md) lists each one with its link, the old and new value, and what could not be confirmed.
+Eleven values were checked against the publisher's own page or document (2026-11-24 and 2026-11-29): IOCL LPG and petrol, IGL PNG, IPCC LPG CO₂, the CEA grid factor, the DERC domestic electricity tariff, and the Philips AC1711/61 and AC1215/20 specs. [docs/SOURCES_SPOTCHECK.md](docs/SOURCES_SPOTCHECK.md) lists each one with its link, the old and new value, and what could not be confirmed.
 
 Every config value with its unit, source and status. All are **provisional** until a person checks them against a primary source (see `docs/CHECKPOINT_B.md`). The UI shows a "Provisional" badge on any number that depends on one. Regenerate with `node scripts/assumptions.mjs`.
 
@@ -173,7 +173,7 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `factors.intakeDefaults.dayAtHomeFrom` | 7 | local hour people at home all day move to the living room | TODO | provisional |
 | `factors.intakeDefaults.eveningFrom` | 18 | local hour people away in the day are back home | TODO | provisional |
 | `factors.intakeDefaults.mealHours` | 8, 20, 13, 17, 11, 15 | default cooking hours, in order of meals | TODO | provisional |
-| `tariffs.electricityPerKwh` | 6.5 | ₹/kWh (Delhi domestic, marginal slab) | TODO | provisional |
+| `tariffs.electricityPerKwh` | 6.5 | ₹/kWh (Delhi domestic, 401–800 unit slab energy charge; PPAC and other surcharges not included) | https://www.bsesdelhi.com/documents/55701/1983587124/Tariff_Schedule_2021_22.pdf | verified 2026-11-29 |
 | `tariffs.lpgPerCylinder` | 942 | ₹ per 14.2 kg cylinder (Delhi) | https://iocl.com/prices-of-petroleum-products | verified 2026-11-24 |
 | `tariffs.lpgCylinderKg` | 14.2 | kg/cylinder | https://iocl.com/prices-of-petroleum-products | verified 2026-11-24 |
 | `tariffs.pngPerM3` | 50.59 | ₹/SCM (Delhi) | https://www.iglonline.net/cng-png-prices | verified 2026-11-24 |
@@ -197,8 +197,8 @@ Every config value with its unit, source and status. All are **provisional** unt
 | `ranking.references.rupees` | 500 | ₹ a month counted as 1 score point | TODO | provisional |
 | `health.whoAnnualPm25` | 5 | µg/m³ annual mean | TODO | provisional |
 | `health.who24hPm25` | 15 | µg/m³ 24-hour mean | TODO | provisional |
-| `purifiers.philips-ac1215.cadr` | 270 | m³/h | TODO | provisional |
-| `purifiers.philips-ac1215.watts` | 50 | W | TODO | provisional |
+| `purifiers.philips-ac1215.cadr` | 270 | m³/h | https://www.documents.philips.com/assets/20220124/30e6a94b5aa545b685fdae270109d016.pdf | verified 2026-11-29 |
+| `purifiers.philips-ac1215.watts` | 50 | W | https://www.documents.philips.com/assets/20220124/30e6a94b5aa545b685fdae270109d016.pdf | verified 2026-11-29 |
 | `purifiers.philips-ac1215.filterRupees` | 2500 | ₹ | TODO | provisional |
 | `purifiers.philips-ac1215.filterLifeMonths` | 12 | months | TODO | provisional |
 | `purifiers.philips-ac1215.priceRupees` | 9000 | ₹ | TODO | provisional |

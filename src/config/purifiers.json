@@ -7,14 +7,14 @@
       "cadr": {
         "value": 270,
         "unit": "m³/h",
-        "source": "TODO",
-        "verifiedOn": null
+        "source": "https://www.documents.philips.com/assets/20220124/30e6a94b5aa545b685fdae270109d016.pdf",
+        "verifiedOn": "2026-11-29"
       },
       "watts": {
         "value": 50,
         "unit": "W",
-        "source": "TODO",
-        "verifiedOn": null
+        "source": "https://www.documents.philips.com/assets/20220124/30e6a94b5aa545b685fdae270109d016.pdf",
+        "verifiedOn": "2026-11-29"
       },
       "filterRupees": {
         "value": 2500,

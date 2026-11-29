@@ -7,6 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     name: t(DEFAULT_LANG, 'app.name'),
     short_name: t(DEFAULT_LANG, 'app.name'),
     description: t(DEFAULT_LANG, 'app.description'),
+    id: '/',
+    lang: DEFAULT_LANG,
     start_url: '/',
     scope: '/',
     display: 'standalone',
